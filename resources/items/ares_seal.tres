@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ares_seal"
+name = "Seal of the Martian Hierophant"
+slot = "amulet"
+icon = "amulet"
+unique_rarity = 5
+set_id = ""
+price = 2400
+level = 16
+bonuses = {"spell_power": 45, "resist_fire": 35, "max_spirit": 40}

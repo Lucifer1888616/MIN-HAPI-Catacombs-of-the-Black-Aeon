@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/enemy_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "sethkhar"
+name = "Commander Seth-Khar"
+sheet = "sethkhar"
+desc = "Commander of the occupation. He has held a post for an empire that stopped writing to him."
+frame = 128
+behavior = "boss"
+aggro = 10.0
+hp = 800
+dmg_min = 14
+dmg_max = 23
+armor = 22
+speed = 2.3
+attack_range = 2.6
+attack_time = 1.25
+xp = 7500
+resist = {"poison": 0.5, "frost": -0.25}

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/enemy_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "automaton"
+name = "Choir Automaton"
+sheet = "automaton"
+desc = "It sings one note: the sound of a thing that cannot be otherwise."
+hp = 120
+dmg_min = 15
+dmg_max = 24
+armor = 26
+speed = 2.4
+attack_time = 1.0
+xp = 140
+resist = {"poison": 1.0, "shadow": 0.5, "frost": 0.25, "sacred": -0.25}

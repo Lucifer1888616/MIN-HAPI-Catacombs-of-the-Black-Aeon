@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/enemy_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "monk"
+name = "Ashen Monk"
+sheet = "monk"
+desc = "He still recites the hours. The words now burn."
+hp = 22
+dmg_min = 4
+dmg_max = 8
+speed = 1.8
+attack_range = 6.0
+attack_time = 1.5
+aggro = 8.0
+xp = 24
+behavior = "ranged"
+damage_type = "fire"
+resist = {"fire": 0.6, "sacred": -0.25}

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "khopesh"
+name = "Bronze Khopesh"
+slot = "weapon"
+icon = "khopesh"
+layer = "weapon_khopesh"
+dmg_min = 6
+dmg_max = 13
+durability = 45
+req_str = 16
+price = 180
+level = 3

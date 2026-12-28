@@ -1,0 +1,107 @@
+[
+ {
+  "id": "ms_arms",
+  "provisional": true,
+  "title": "On the Seven Arms",
+  "text": "The first arm holds Wisdom, the second Compassion, the third Discernment, the fourth Regeneration, the fifth Liberation, the sixth Interdependence. The central arm is Equanimity, which lifts nothing and lets nothing fall.\n\nDo not imagine Her as a maker standing before all things. She arises as the lamp's light arises: from oil, wick, air and the hand that struck the flame. Because She arises so, She can arise again wherever the conditions are tended.",
+  "act": 1
+ },
+ {
+  "id": "ms_stone",
+  "provisional": true,
+  "title": "Account of the Black Stone",
+  "text": "In the digging for the new crypt the brothers found a stone that returned no light. The Abbot named it a relic. Brother Ilmar named it a machine, and was not seen at Compline.\n\nIt is not a god. It is a hinge. Whatever it holds shut, it holds shut by being believed absolute.",
+  "act": 1
+ },
+ {
+  "id": "ms_sky",
+  "provisional": true,
+  "title": "The Forgotten Arrival",
+  "text": "Our grandmothers' grandmothers came down in vessels of light from the seven sisters of the sky. Beneath the soil others were already building: patient, many-jointed artisans who did not ask what the walls were for.\n\nThe green soldiers of the red world came afterward, and found the walls convenient.",
+  "act": 1
+ },
+ {
+  "id": "ms_road",
+  "act": 2,
+  "provisional": true,
+  "title": "A Forester's Tally",
+  "text": "Counted the wolves again. Eleven in autumn, and each I had known as a dog: the miller's, the widow's, the boy's.\n\nThey are not evil. They were left. Grief that is given nowhere to go grows teeth. I leave this so the next forester strikes cleanly and does not hate them."
+ },
+ {
+  "id": "ms_oath",
+  "act": 2,
+  "provisional": true,
+  "title": "The Oath of Sir Aldren",
+  "text": "I, Aldren, swear to hold the throne of Caer Vell until my king releases me.\n\nIn a second hand, below: The king is dead. The one who sits there now wore his face for a season and then left even that. Aldren will not yield the chair to anyone. Someone must tell him that there is no longer a king to keep faith with."
+ },
+ {
+  "id": "ms_names",
+  "act": 2,
+  "provisional": true,
+  "title": "Leaf from a Ledger of Names",
+  "text": "Ysolde, weaver: dreamed of a green woman. Held.\nPer Ander, cooper: asked who had made the black stone. Held.\nA child, name refused: would not say the stone was God. Held.\n\nThe Archon Malachar requires that every doubt be written, so that none remains."
+ },
+ {
+  "id": "ms_pass",
+  "act": 3,
+  "provisional": true,
+  "title": "Cairn Marker of the High Pass",
+  "text": "Traveller: this cairn is the ninth. Below it the road belongs to kings, above it to nobody.\n\nThe cold here is not weather. Something in the Temple was wounded and has been shivering ever since, and the mountain shivers with it. Do not be angry at the snow."
+ },
+ {
+  "id": "ms_citadel",
+  "act": 3,
+  "provisional": true,
+  "title": "Charter of the Northern Watch",
+  "text": "By the Commonwealth of the Seven Stars: the Watch at Hyperborea shall keep the Sun Stone, that the Guardian of the Temple may be tended in sickness.\n\nIf the Watch should fail, let whoever finds the stone be counted of the Watch. No oath is required. Only the tending."
+ },
+ {
+  "id": "ms_agartha",
+  "act": 3,
+  "provisional": true,
+  "title": "What the Deep Dwellers Wrote",
+  "text": "We of Agartha went below not to hide but to listen. In the still places the enclosure can be heard working.\n\nIt does not hold by strength. It holds because each prisoner, separately, decides that the wall is simply how things are. One who doubts it is a crack. The priest Malachar came to fill the cracks."
+ },
+ {
+  "id": "ms_vault",
+  "act": 4,
+  "provisional": true,
+  "title": "A Vat-Keeper's Log",
+  "text": "Batch of the sixth moon: all viable. Batch of the seventh: the priests again require seven limbs. I have told them the form cannot be copied from outside, that it is not a shape but a way of being related.\n\nThey asked me to write that down. Then they asked for seven limbs."
+ },
+ {
+  "id": "ms_orders",
+  "act": 4,
+  "provisional": true,
+  "title": "Standing Orders, Unrevised",
+  "text": "To Commander Seth-Khar. Hold the vaults until relieved. Supply will follow. Do not abandon the post. Do not communicate with the surface population.\n\nThere is no date. In the margin, in a different ink, a column of tally marks runs off the bottom of the page."
+ },
+ {
+  "id": "ms_mars",
+  "act": 4,
+  "provisional": true,
+  "title": "The Last Litany of the Red World",
+  "text": "We gave the Cube our doubt, and it was light to be without it. We gave it our quarrels, and there was peace. We gave it the seasons, which were disorderly.\n\nWhat remains is perfectly still. Blessed is the stillness. Is anyone there to bless it?"
+ },
+ {
+  "id": "ms_prison",
+  "act": 5,
+  "provisional": true,
+  "title": "Scratched Beneath a Mirror",
+  "text": "Day one: I can tell which are real. Day forty: I have a method. Day three hundred: the method is certain and has never failed.\n\nThe last line is in the same hand, very neat: there is nobody else here and there never was."
+ },
+ {
+  "id": "ms_labyrinth",
+  "act": 5,
+  "provisional": true,
+  "title": "A Map With Three Norths",
+  "text": "Each world through the rifts is as whole to those in it as ours is to us. Do not call them false because they are not yours.\n\nCall false only the one claim they all make when the stone speaks in them: that there was never any other way."
+ },
+ {
+  "id": "ms_cube",
+  "act": 5,
+  "provisional": true,
+  "title": "The Regent's First Decree",
+  "text": "I will sit here only until things are safe. I will ask only that nobody move the chair.\n\nBeneath, many years of amendments, each smaller and each in the same ink, until the last, which reads: there is no chair. There is only how things are."
+ }
+]

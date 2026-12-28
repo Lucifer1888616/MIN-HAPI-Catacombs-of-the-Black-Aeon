@@ -1,0 +1,104 @@
+{
+ "endings": {
+  "shared": {
+   "title": "Many Hands",
+   "text": "The enclosure over Aethyra was not destroyed. It was opened, the way a gate is opened, by more people than could have been counted, and it stays open for as long as someone tends it."
+  },
+  "unmade": {
+   "title": "The Broken Lock",
+   "text": "The local lock of the Saturnian Dominion is broken. Over Aethyra the sky is, for the first time in anyone's memory, only the sky. It is larger than people expected, and some of them would rather it were not."
+  },
+  "enthroned": {
+   "title": "A Kindly Regent",
+   "text": "The new Regent is gentle. Harvests are good. Doubt has become rare and nobody is punished for it, because nobody can quite remember what it was for."
+  }
+ },
+ "chapters": [
+  {
+   "title": "The Sevenfold Kingdom",
+   "lines": {
+    "abbot": {
+     "released": "The Cathedral library is being copied again. The first shelf is named for an Abbot who was forgiven.",
+     "destroyed": "The chapter house stays shut. Nobody has answered the question that was asked there."
+    },
+    "paladin": {
+     "restored": "In Caer Vell a chair stands empty on purpose, and Sir Aldren is remembered as a man who was released.",
+     "vigil": "Squires still keep one night's vigil in Caer Vell, without quite knowing for whom.",
+     "broken": "The throne at Caer Vell has been quarrelled over twice since spring."
+    },
+    "inquisitor": {
+     "returned": "Names are still being carried home, one village at a time.",
+     "burned": "Some families will never know. No one has been taken for a doubt since.",
+     "kept": "People lower their voices around the Pilgrim. The ledger is never mentioned."
+    }
+   }
+  },
+  {
+   "title": "The North and the Deep",
+   "lines": {
+    "serpent": {
+     "healed": "It is warm in Hyperborea. The Serpent sleeps in the temple court and children are told not to wake it, which it does not mind.",
+     "soothed": "Once a year someone climbs the pass to sit with the Serpent until it can sleep again.",
+     "slain": "The pass is still cold. It seems the cold was never the Serpent's doing."
+    },
+    "malachar": {
+     "witnessed": "Malachar keeps bees in Agartha and is, on most days, unsure.",
+     "unmade": "An old man with a borrowed blanket sweeps the listening halls.",
+     "executed": "Agartha's listeners have not forgiven the noise."
+    }
+   }
+  },
+  {
+   "title": "Those of the Dominion",
+   "lines": {
+    "abomination": {
+     "comforted": "A small stone marks the Seventh Cradle. No vat has been filled there since.",
+     "released": "The vat-keepers who are left have learned the rite, and use it.",
+     "burned": "The vaults are ash. Some nights the hatchlings ask what was in them."
+    },
+    "sethkhar": {
+     "relieved": "A column of green-skinned soldiers was seen going home. Some chose to stay and farm, badly at first.",
+     "bound": "Seth-Khar answers petitions at the fortress gate every market day, stiffly and in full.",
+     "executed": "The garrison went to ground. It will be a long war of small cruelties."
+    },
+    "hierophant": {
+     "mourned": "There is a day now for the dead of the Red World.",
+     "emptied": "Something green has taken hold in the reliquary dust.",
+     "looted": "Martian gold turns up in every market, and nobody asks."
+    },
+    "named": {
+     "yes": "One who was never registered now signs for bread at the fortress gate, with a name they changed twice before they liked it."
+    }
+   }
+  },
+  {
+   "title": "The Makers",
+   "lines": {
+    "machine_god": {
+     "disassembled": "Its cogs run a mill. It is a perfectly good mill.",
+     "stilled": "The Cathedral of gears is quiet enough to meditate in, and people do.",
+     "harnessed": "The core hums in your pack. It has begun to suggest improvements."
+    },
+    "guardian": {
+     "shared": "Every school has a copy of the plans. Children argue about the hinges.",
+     "destroyed": "No one remembers how to build such a thing except the Architect, who has taken up gardening.",
+     "hoarded": "You have not built anything. Yet."
+    }
+   }
+  }
+ ],
+ "last": {
+  "shared": {
+   "title": "Beyond the False Absolute",
+   "text": "Aethyra became a commonwealth. It was never a perfect one. It quarrelled, mended, forgot and relearned, and new walls were proposed in it more than once.\n\nThere are other enclosures beyond this one, and conditioned existence did not end. Min-Hapi did not reign. Where compassion met suffering and discernment met illusion, She arose, and arose again."
+  },
+  "unmade": {
+   "title": "Beyond the False Absolute",
+   "text": "One prison ended. Conditioned existence did not. There are other locks, in other skies, and some of them are inside people.\n\nThe commonwealth of Aethyra will not last for ever, and was not built to. At the Sanctuary the lamps are trimmed each evening, by whoever is there."
+  },
+  "enthroned": {
+   "title": "Until Things Are Safe",
+   "text": "In the Sanctuary a lamp has gone out and no one has thought to mention it.\n\nBut conditions change. Somewhere a child asks who made the chair. That, too, arises."
+  }
+ }
+}

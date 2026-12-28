@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "war_sword"
+name = "Knightly Longsword"
+slot = "weapon"
+icon = "sword"
+layer = "weapon_sword"
+dmg_min = 8
+dmg_max = 16
+durability = 55
+req_str = 22
+price = 240
+level = 5

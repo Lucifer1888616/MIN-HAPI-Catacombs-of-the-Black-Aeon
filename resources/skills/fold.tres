@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/skill_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "fold"
+name = "Folded Step"
+class_id = "seer"
+kind = "dash"
+desc = "Cross space in an instant, wounding what you pass."
+cost = 14
+cooldown = 3
+power = 14
+radius = 4.5
+scaling = "intellect"
+color = Color(0.72, 0.45, 1.0, 1)
+required_level = 4

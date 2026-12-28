@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/enemy_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "regent"
+name = "The Regent of the Black Cube"
+sheet = "regent"
+desc = "Whoever sits long enough in the seat that must not be questioned."
+frame = 128
+behavior = "boss"
+aggro = 10.0
+hp = 2400
+dmg_min = 25
+dmg_max = 40
+armor = 20
+speed = 1.8
+attack_range = 7.0
+attack_time = 1.4
+xp = 25000
+damage_type = "shadow"
+resist = {"poison": 1.0, "shadow": 0.75, "sacred": -0.25}

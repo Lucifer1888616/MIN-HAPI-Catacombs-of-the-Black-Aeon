@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/skill_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "mercy_well"
+name = "Wellspring of Mercy"
+class_id = "hierophant"
+kind = "passive"
+desc = "Heal 0.5 a second, +8 health per rank."
+passive = {"hp_regen": 0.5, "max_hp": 8}
+requires = "renewal"
+required_level = 8

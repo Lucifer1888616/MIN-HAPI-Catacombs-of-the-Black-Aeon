@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "staff"
+name = "Ash Staff"
+slot = "weapon"
+icon = "staff"
+layer = "weapon_staff"
+style = "staff"
+dmg_min = 3
+dmg_max = 8
+durability = 40
+attack_time = 0.66
+attack_range = 1.6
+price = 60
+bonuses = {"spell_power": 10}

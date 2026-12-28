@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/skill_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "call_ba"
+name = "Call the Ba"
+class_id = "necromancer"
+kind = "summon"
+desc = "A liberated spirit fights beside you."
+cost = 25
+cooldown = 8
+power = 8
+scaling = "willpower"
+color = Color(0.85, 0.95, 0.75, 1)

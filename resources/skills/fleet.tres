@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/skill_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "fleet"
+name = "Northern Stride"
+class_id = "ranger"
+kind = "passive"
+desc = "+5% movement and attack speed per rank."
+passive = {"move_speed": 5, "attack_speed": 5}
+required_level = 4

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/enemy_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "wolf"
+name = "Mourning Wolf"
+sheet = "wolf"
+desc = "The forest's grief given legs. Fast, and never alone."
+hp = 30
+dmg_min = 4
+dmg_max = 8
+speed = 3.3
+attack_time = 0.85
+aggro = 8.0
+xp = 30
+resist = {"fire": -0.5}

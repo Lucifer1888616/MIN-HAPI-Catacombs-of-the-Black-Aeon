@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/enemy_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "rime_wolf"
+name = "Rime Wolf"
+sheet = "rime_wolf"
+desc = "It hunts by the warmth of your breath."
+hp = 52
+dmg_min = 9
+dmg_max = 14
+speed = 3.4
+attack_time = 0.8
+aggro = 8.5
+xp = 48
+damage_type = "frost"
+resist = {"frost": 1.0, "fire": -0.5}

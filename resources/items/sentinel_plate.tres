@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "sentinel_plate"
+name = "Sentinel Plate"
+slot = "body"
+icon = "plate"
+layer = "body_plate"
+armor = 38
+durability = 95
+req_str = 30
+price = 1000
+level = 11

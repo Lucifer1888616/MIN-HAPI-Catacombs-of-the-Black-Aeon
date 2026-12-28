@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/skill_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "palm"
+name = "Open Palm"
+class_id = "ascetic"
+kind = "strike"
+desc = "A stunning strike."
+cost = 6
+cooldown = 0.9
+power = 1.6
+scaling = "dexterity"
+color = Color(1.0, 0.55, 0.25, 1)

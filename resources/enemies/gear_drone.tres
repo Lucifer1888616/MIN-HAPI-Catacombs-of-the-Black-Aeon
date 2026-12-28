@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/enemy_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "gear_drone"
+name = "Gear Wheel"
+sheet = "gear_drone"
+desc = "A small part of a large certainty."
+hp = 64
+dmg_min = 12
+dmg_max = 18
+armor = 14
+speed = 3.4
+attack_time = 0.8
+aggro = 8.5
+xp = 95
+resist = {"poison": 1.0, "sacred": -0.25}

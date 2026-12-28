@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "void_bow"
+name = "Voidwood Bow"
+slot = "weapon"
+icon = "bow"
+layer = "weapon_bow"
+style = "bow"
+dmg_min = 26
+dmg_max = 42
+durability = 90
+req_dex = 48
+attack_time = 0.64
+attack_range = 8.5
+price = 1650
+level = 18

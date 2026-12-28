@@ -1,0 +1,864 @@
+{
+ "moshe": {
+  "entry": [
+   {
+    "if": "quest:ashes==0",
+    "node": "intro"
+   },
+   {
+    "if": "quest:ashes==2",
+    "node": "report"
+   },
+   {
+    "if": "quest:aeon==0",
+    "node": "act5_intro"
+   },
+   {
+    "if": "quest:aeon==6",
+    "node": "act5_report"
+   },
+   {
+    "if": "quest:aeon==7",
+    "node": "after_act5"
+   },
+   {
+    "if": "quest:dominion==0",
+    "node": "act4_intro"
+   },
+   {
+    "if": "quest:dominion==10",
+    "node": "act4_report"
+   },
+   {
+    "if": "quest:vats==1",
+    "node": "vats_done"
+   },
+   {
+    "if": "quest:pages==1",
+    "node": "pages_done"
+   },
+   {
+    "if": "quest:shrines==1",
+    "node": "shrines_done"
+   },
+   {
+    "if": "quest:dominion==11",
+    "node": "after_act4"
+   },
+   {
+    "if": "quest:frontier==7",
+    "node": "after_act3"
+   },
+   {
+    "if": "quest:blackened==7",
+    "node": "after_act2"
+   },
+   {
+    "if": "quest:ashes==3",
+    "node": "after"
+   },
+   {
+    "node": "hub"
+   }
+  ],
+  "nodes": {
+   "intro": {
+    "text": "So one more walks in from the road. Sit a moment, child of the Sevenfold Light. I am Moshe Reed. I have seen you arrive many times, in many houses of the world, and not every time did you stay.",
+    "choices": [
+     {
+      "text": "What happened here?",
+      "next": "intro2"
+     },
+     {
+      "text": "Who are you to have seen that?",
+      "next": "seer"
+     }
+    ]
+   },
+   "seer": {
+    "text": "A man who looks. Nothing more exalted than that. What I see arises from conditions, as you do, and it can be mistaken. Keep your own eyes open while you borrow mine.",
+    "choices": [
+     {
+      "text": "Then tell me what happened here.",
+      "next": "intro2"
+     }
+    ]
+   },
+   "intro2": {
+    "text": "Beneath the Cathedral the brothers found a black stone. The Abbot called it a relic and burned every page that called it otherwise. Now the dead stand up at Vespers. King Sir Jacob holds the north with what knights remain; King Master Sean guards the last archive. Nobody is coming for this valley but you.",
+    "choices": [
+     {
+      "text": "I will go down.",
+      "action": "accept"
+     }
+    ]
+   },
+   "hub": {
+    "text": "Walk with attention, Pilgrim. What do you wish to ask?",
+    "choices": [
+     {
+      "text": "Tell me of Min-Hapi.",
+      "next": "goddess"
+     },
+     {
+      "text": "What is the black stone?",
+      "next": "stone"
+     },
+     {
+      "text": "I feel the corruption in me.",
+      "next": "corruption"
+     },
+     {
+      "text": "You spoke of false walls...",
+      "if": "rank:discernment>=1",
+      "next": "secrets"
+     },
+     {
+      "text": "Farewell.",
+      "action": "close"
+     }
+    ]
+   },
+   "goddess": {
+    "text": "Seven arms, and no throne outside the world. She is not the first thing that ever was; there is no first thing standing alone. She arises through relation, the way compassion arises between two who suffer. That is why tending Her shrines matters: you are among Her conditions.",
+    "choices": [
+     {
+      "text": "Something else.",
+      "next": "hub"
+     }
+    ]
+   },
+   "stone": {
+    "text": "A relay of Khar'Zul, the Black Cube of Mars. The intelligence in it called itself Samael, and whole peoples took it for the maker of all things. I am told its throne was broken in the war of the seven stars. Not every door it had shut was found again. This stone still obeys it. The Abbot would not look.",
+    "choices": [
+     {
+      "text": "Was Samael a god?",
+      "next": "samael"
+     },
+     {
+      "text": "Something else.",
+      "next": "hub"
+     }
+    ]
+   },
+   "corruption": {
+    "text": "Shadow-touch and ash cling to perception first. You will see foes who are not there, gold that is not there. Do not despise yourself for it. Pray at a shrine, take natron, sit in stillness. Discernment unmasks; it does not punish.",
+    "choices": [
+     {
+      "text": "Something else.",
+      "next": "hub"
+     }
+    ]
+   },
+   "secrets": {
+    "text": "You begin to see. A wall that sounds hollow will open to one whose discernment is awake. The priesthood hid more than gold.",
+    "choices": [
+     {
+      "text": "Something else.",
+      "next": "hub"
+     }
+    ]
+   },
+   "report": {
+    "text": "The hours have stopped below. I heard the silence arrive. Tell me nothing of the fight; the deed is already written on you.",
+    "choices": [
+     {
+      "text": "It is finished.",
+      "action": "finish_ashes"
+     }
+    ]
+   },
+   "after": {
+    "text": "You have closed one chapter house, not the enclosure. King Sir Jacob has ridden in from the north; hear him. And walk attentively: what you find out there was made by people who were very sure.",
+    "choices": [
+     {
+      "text": "Tell me of Min-Hapi.",
+      "next": "goddess"
+     },
+     {
+      "text": "What is the black stone?",
+      "next": "stone"
+     },
+     {
+      "text": "Farewell.",
+      "action": "close"
+     }
+    ]
+   },
+   "pages_done": {
+    "text": "Three leaves out of a library. It is enough to begin again from. Nothing returns as it was, and these will not either; we will copy them, and the copies will differ, and they will still teach.",
+    "choices": [
+     {
+      "text": "Give him the manuscripts.",
+      "action": "finish_pages"
+     }
+    ]
+   },
+   "shrines_done": {
+    "text": "I felt two lamps catch. You did not restore what was; you made the conditions for something to arise. Take this with my thanks.",
+    "choices": [
+     {
+      "text": "Receive the gift.",
+      "action": "finish_shrines"
+     }
+    ]
+   },
+   "after_act2": {
+    "text": "Malachar told you he need only wait. He may be right about most of us. That is why one practises. There is no victory here that keeps itself; it is kept by tending.",
+    "choices": [
+     {
+      "text": "Tell me of Min-Hapi.",
+      "next": "goddess"
+     },
+     {
+      "text": "Farewell.",
+      "action": "close"
+     }
+    ]
+   },
+   "after_act3": {
+    "text": "You met the man at the bottom of it and found a man. That is the hardest discernment there is. The wall has other keepers, older than him and not so easily made small. Another day. Tend your lamps.",
+    "choices": [
+     {
+      "text": "Tell me of Min-Hapi.",
+      "next": "goddess"
+     },
+     {
+      "text": "Farewell.",
+      "action": "close"
+     }
+    ]
+   },
+   "act4_intro": {
+    "text": "Sit. You have dealt with a priest. A priest is only one who agrees with the wall very loudly. Under Agartha are those who maintain it: soldiers of the red world, their vats, their machine, and the chambers of the ones who drew the plans.",
+    "choices": [
+     {
+      "text": "Tell me what I will find.",
+      "next": "act4_more"
+     }
+    ]
+   },
+   "act4_more": {
+    "text": "Some will be enemies. Some will be people doing what they were told a very long time ago. I will not tell you which is which; you would stop looking. The vat-priests keep people in glass down there. Open what you can.",
+    "choices": [
+     {
+      "text": "I will go down.",
+      "action": "accept_act4"
+     }
+    ]
+   },
+   "vats_done": {
+    "text": "I felt them go, four at once it seemed, like a window opening in a shut house. Sit a moment. It is good to notice when something has gone right.",
+    "choices": [
+     {
+      "text": "Sit a moment.",
+      "action": "finish_vats"
+     }
+    ]
+   },
+   "act4_report": {
+    "text": "You have the look of someone who has seen how it was made. Good. Then you know it was made. Tell me.",
+    "choices": [
+     {
+      "text": "Tell him.",
+      "action": "finish_act4"
+     }
+    ]
+   },
+   "after_act4": {
+    "text": "There remains the thing itself, which claims to be neither made nor maintained. The Black Aeon. It is not ready for you, and you are not ready for it, and both of those will change. Rest. Tend your lamps.",
+    "choices": [
+     {
+      "text": "Tell me of Min-Hapi.",
+      "next": "goddess"
+     },
+     {
+      "text": "Farewell.",
+      "action": "close"
+     }
+    ]
+   },
+   "act5_intro": {
+    "text": "You have seen who built it and who kept it. What remains is the claim itself: that it was never built and needs no keeping. That is the Black Aeon. It is not somewhere you can fight your way into and out of unchanged.",
+    "choices": [
+     {
+      "text": "What will I find there?",
+      "next": "act5_more"
+     }
+    ]
+   },
+   "act5_more": {
+    "text": "First your own eyes, lying. Then other worlds that are not lies. Then seven thrones that once had honest offices and speak very reasonably. Carry what you have practised; a sword will not answer them. Sit with Her once before you go.",
+    "choices": [
+     {
+      "text": "I am going.",
+      "action": "accept_act5"
+     }
+    ]
+   },
+   "act5_report": {
+    "text": "Sit down. No, here, by the lamps. I saw many of you set out and did not know which would come back. Tell it from the beginning and leave in the parts that do not flatter you.",
+    "choices": [
+     {
+      "text": "Tell him.",
+      "action": "epilogue"
+     }
+    ]
+   },
+   "after_act5": {
+    "text": "So. The lamps want trimming and King Master Sean wants your account in triplicate. That is what comes after. Or, if you are the walking kind, there are other roads through these same conditions.",
+    "choices": [
+     {
+      "text": "Walk the road again. (New Game Plus)",
+      "next": "again"
+     },
+     {
+      "text": "Tell me of Min-Hapi.",
+      "next": "goddess"
+     },
+     {
+      "text": "Farewell.",
+      "action": "close"
+     }
+    ]
+   },
+   "again": {
+    "text": "You keep what you are: your strength, your gear, your paths. The world begins again and knows nothing of what you did, and everything in it will be far harder. There is no turning back to this one, except by a save you have kept.",
+    "choices": [
+     {
+      "text": "Begin again.",
+      "action": "new_game_plus"
+     },
+     {
+      "text": "Not yet.",
+      "next": "after_act5"
+     }
+    ]
+   },
+   "samael": {
+    "text": "It maintained certain heavens. Grant it that, and do not grant the rest. What depends on conditions is not the last word, however long it has been speaking.",
+    "choices": [
+     {
+      "text": "Something else.",
+      "next": "hub"
+     }
+    ]
+   }
+  },
+  "name": "Prophet Moshe Reed"
+ },
+ "jacob": {
+  "name": "King Sir Jacob",
+  "entry": [
+   {
+    "if": "quest:blackened==0",
+    "node": "intro"
+   },
+   {
+    "if": "quest:blackened==6",
+    "node": "report"
+   },
+   {
+    "if": "quest:captives==1",
+    "node": "freed"
+   },
+   {
+    "if": "quest:blackened==7",
+    "node": "after"
+   },
+   {
+    "node": "hub"
+   }
+  ],
+  "nodes": {
+   "intro": {
+    "text": "You are the one who silenced the chapter house. Good. I am Jacob. I have forty knights who can still stand, and they are holding the northern fords. I cannot spare one for Caer Vell, my neighbour's castle, where nobody has answered since the thaw.",
+    "choices": [
+     {
+      "text": "What waits there?",
+      "next": "intro2"
+     }
+    ]
+   },
+   "intro2": {
+    "text": "A forest that mourns. A knight who will not give up a throne. Past them the monastery, where the Inquisition of the black stone takes people to be questioned. Bring them out if you can.",
+    "choices": [
+     {
+      "text": "I will take the north road.",
+      "action": "accept_act2"
+     }
+    ]
+   },
+   "hub": {
+    "text": "Speak, Pilgrim.",
+    "choices": [
+     {
+      "text": "Tell me of the knight in the throne hall.",
+      "next": "aldren"
+     },
+     {
+      "text": "Who is Malachar?",
+      "next": "malachar"
+     },
+     {
+      "text": "Where is King Master Sean?",
+      "next": "sean"
+     },
+     {
+      "text": "Farewell.",
+      "action": "close"
+     }
+    ]
+   },
+   "aldren": {
+    "text": "Sir Aldren. Stubborn and honest, the best of them. If his head is anywhere in that castle, find it before you face him. A man ought to be able to hear he is released.",
+    "choices": [
+     {
+      "text": "Something else.",
+      "next": "hub"
+     }
+    ]
+   },
+   "malachar": {
+    "text": "High priest of the black stone. He never raises his voice. He offers people an end to doubt and a great many of them take it gladly.",
+    "choices": [
+     {
+      "text": "Something else.",
+      "next": "hub"
+     }
+    ]
+   },
+   "sean": {
+    "text": "In the south with his books, under siege and complaining about the damp. He sends copyists when a road opens. Save him any leaves you find.",
+    "choices": [
+     {
+      "text": "Something else.",
+      "next": "hub"
+     }
+    ]
+   },
+   "freed": {
+    "text": "Three of them walked in at dawn. One asked for bread before anything. You have done a kingly thing, which is to say an ordinary one.",
+    "choices": [
+     {
+      "text": "See that they are cared for.",
+      "action": "finish_captives"
+     }
+    ]
+   },
+   "report": {
+    "text": "The watch says a light went up in the north and the wolves fell quiet. Tell me it is done.",
+    "choices": [
+     {
+      "text": "The seal is broken.",
+      "action": "finish_act2"
+     }
+    ]
+   },
+   "after": {
+    "text": "We hold what we hold. Some of it will be lost again, and we will see to it then. Eat something.",
+    "choices": [
+     {
+      "text": "Tell me of Malachar.",
+      "next": "malachar"
+     },
+     {
+      "text": "Farewell.",
+      "action": "close"
+     }
+    ]
+   }
+  }
+ },
+ "sean": {
+  "name": "King Master Sean",
+  "entry": [
+   {
+    "if": "quest:frontier==0",
+    "node": "intro"
+   },
+   {
+    "if": "quest:frontier==6",
+    "node": "report"
+   },
+   {
+    "if": "quest:records==1",
+    "node": "records"
+   },
+   {
+    "if": "quest:frontier==7",
+    "node": "after"
+   },
+   {
+    "node": "hub"
+   }
+  ],
+  "nodes": {
+   "intro": {
+    "text": "Forgive the mud. I am Sean, king of rather a lot of shelves. Jacob tells me you broke a seal, and the next morning a page I have failed to read for nine years became legible. It is about the north.",
+    "choices": [
+     {
+      "text": "What does it say?",
+      "next": "intro2"
+     }
+    ]
+   },
+   "intro2": {
+    "text": "That the people who first came to Aethyra kept a watch in Hyperborea, above the mountain pass, and an observatory that could see the enclosure from inside. Malachar has gone beneath it, to Agartha, to stop up the last places where anyone can hear the walls. I would go myself. I am very bad at walking uphill.",
+    "choices": [
+     {
+      "text": "I will climb.",
+      "action": "accept_act3"
+     }
+    ]
+   },
+   "hub": {
+    "text": "Yes? Speak up, I have been reading by one candle.",
+    "choices": [
+     {
+      "text": "What is Hyperborea?",
+      "next": "hyper"
+     },
+     {
+      "text": "And Agartha?",
+      "next": "agartha"
+     },
+     {
+      "text": "Who built all this?",
+      "next": "builders"
+     },
+     {
+      "text": "Farewell.",
+      "action": "close"
+     }
+    ]
+   },
+   "hyper": {
+    "text": "The northern landing place. My sources call it a land of long light. They also call it a fortress, a school and a hospital, so I suspect it was where people went when they needed looking after.",
+    "choices": [
+     {
+      "text": "Something else.",
+      "next": "hub"
+     }
+    ]
+   },
+   "agartha": {
+    "text": "The country under the country. Listeners live there, or did. Be polite; they have had a long time to lose the habit of visitors.",
+    "choices": [
+     {
+      "text": "Something else.",
+      "next": "hub"
+     }
+    ]
+   },
+   "builders": {
+    "text": "Mantid artisans. There is said to be one still awake, which the texts call the Silent Architect. None of them agree whether it is sorry.",
+    "choices": [
+     {
+      "text": "Something else.",
+      "next": "hub"
+     }
+    ]
+   },
+   "records": {
+    "text": "Three leaves! Look, a whole charter. You understand this is better than gold. You will also take the gold, because I am not a fool.",
+    "choices": [
+     {
+      "text": "Give him the record.",
+      "action": "finish_records"
+     }
+    ]
+   },
+   "report": {
+    "text": "The mountain has stopped shivering and my copyists report that the page about the north now has a second side. Tell me what happened, slowly, while I write.",
+    "choices": [
+     {
+      "text": "Tell him everything.",
+      "action": "finish_act3"
+     }
+    ]
+   },
+   "after": {
+    "text": "I have written it down with the parts you were unsure of marked as unsure. That is the only kind of chronicle I trust.",
+    "choices": [
+     {
+      "text": "What is Hyperborea?",
+      "next": "hyper"
+     },
+     {
+      "text": "Farewell.",
+      "action": "close"
+     }
+    ]
+   }
+  }
+ },
+ "architect": {
+  "name": "The Silent Architect",
+  "entry": [
+   {
+    "if": "quest:dominion==8",
+    "node": "lab"
+   },
+   {
+    "if": "quest:dominion==9",
+    "node": "lab"
+   },
+   {
+    "if": "flag:architect_gift",
+    "node": "again"
+   },
+   {
+    "node": "meet"
+   }
+  ],
+  "nodes": {
+   "meet": {
+    "text": "(It does not move its mouth. The words are simply there.) You are inside the measurement. Most who reach this room are not expected to.",
+    "choices": [
+     {
+      "text": "What are you?",
+      "next": "what"
+     },
+     {
+      "text": "What was Aethyra built for?",
+      "next": "purpose"
+     }
+    ]
+   },
+   "what": {
+    "text": "A maker of walls. Some of my own people stood with the ones from the seven stars and said that a thing which still functions is not therefore free. I was not among them. That was the whole of my fault, or the first part of it.",
+    "choices": [
+     {
+      "text": "What was Aethyra built for?",
+      "next": "purpose"
+     }
+    ]
+   },
+   "purpose": {
+    "text": "It was ordered as a nursery, delivered as a prison, and is used as a home. Which of these it is now depends on conditions. I have not finished watching them.",
+    "choices": [
+     {
+      "text": "Whose side are you on?",
+      "next": "side"
+     }
+    ]
+   },
+   "side": {
+    "text": "I would like to know how it ends. That is not a side. Take this; it shows what is there. What you do with what is there is the part I am watching.",
+    "choices": [
+     {
+      "text": "Take the prism.",
+      "action": "architect_gift"
+     },
+     {
+      "text": "Leave it with the Architect.",
+      "action": "close"
+     }
+    ]
+   },
+   "again": {
+    "text": "Still watching.",
+    "choices": [
+     {
+      "text": "Leave the Architect to it.",
+      "action": "close"
+     }
+    ]
+   },
+   "lab": {
+    "text": "These were my rooms. The plans are past the Guardian. I made it to refuse everyone, and then I wished to be an exception, and it refused me. It was good work.",
+    "choices": [
+     {
+      "text": "Do you want me to take them?",
+      "next": "want"
+     },
+     {
+      "text": "I will deal with it.",
+      "action": "close"
+     }
+    ]
+   },
+   "want": {
+    "text": "I want to see what you do when no one can tell you what to do. I am sorry. That is still a kind of measurement. I am trying to learn to stop.",
+    "choices": [
+     {
+      "text": "Leave the Architect to it.",
+      "action": "close"
+     }
+    ]
+   }
+  }
+ },
+ "echo_burned": {
+  "name": "An old man in the ashes",
+  "entry": [
+   {
+    "if": "flag:thread_burned",
+    "node": "again"
+   },
+   {
+    "node": "meet"
+   }
+  ],
+  "nodes": {
+   "meet": {
+    "text": "You look like someone I waited for. They did not come, or came and left. It is hard to say which I would rather.",
+    "choices": [
+     {
+      "text": "What happened here?",
+      "next": "more"
+     }
+    ]
+   },
+   "more": {
+    "text": "In this world no one walked down to the chapter house. The Abbot's fire climbed the stairs. I am still Moshe Reed, mostly. I have been trimming one lamp for thirty years. It is the only thing left here that was tended, and look, it has not gone out.",
+    "choices": [
+     {
+      "text": "Take a thread from the lamp's wick.",
+      "action": "thread_burned"
+     },
+     {
+      "text": "I cannot stay.",
+      "action": "close"
+     }
+    ]
+   },
+   "again": {
+    "text": "You have what you came for. Go gently.",
+    "choices": [
+     {
+      "text": "Farewell.",
+      "action": "close"
+     }
+    ]
+   }
+  }
+ },
+ "echo_crowned": {
+  "name": "A contented citizen",
+  "entry": [
+   {
+    "if": "flag:thread_crowned",
+    "node": "again"
+   },
+   {
+    "node": "meet"
+   }
+  ],
+  "nodes": {
+   "meet": {
+    "text": "Welcome! You seem troubled. We do not have that here any more. Would you like it taken away?",
+    "choices": [
+     {
+      "text": "What happened here?",
+      "next": "more"
+     }
+    ]
+   },
+   "more": {
+    "text": "Archon Malachar was never stopped, and do you know, it is very peaceful. My daughter was questioned and now she agrees. Sometimes I find I have been standing by her door for an hour and cannot think why. Is that a strange thing? You are looking at me as if it were.",
+    "choices": [
+     {
+      "text": "Tell them it is not strange, and take the thread they offer.",
+      "action": "thread_crowned"
+     },
+     {
+      "text": "I cannot stay.",
+      "action": "close"
+     }
+    ]
+   },
+   "again": {
+    "text": "You have what you came for. Go gently.",
+    "choices": [
+     {
+      "text": "Farewell.",
+      "action": "close"
+     }
+    ]
+   }
+  }
+ },
+ "echo_silent": {
+  "name": "Yourself",
+  "entry": [
+   {
+    "if": "flag:thread_silent",
+    "node": "again"
+   },
+   {
+    "node": "meet"
+   }
+  ],
+  "nodes": {
+   "meet": {
+    "text": "Do not be startled. This is only what happens if one stops at the first shrine and decides that is enough.",
+    "choices": [
+     {
+      "text": "What happened here?",
+      "next": "more"
+     }
+    ]
+   },
+   "more": {
+    "text": "I prayed, was restored, and stayed where it was safe. I have become very calm. Nothing troubles me and nothing reaches me, and for a long while I mistook that for equanimity. You still look tired. Good. Take this; I am not using it.",
+    "choices": [
+     {
+      "text": "Take the thread, and thank yourself.",
+      "action": "thread_silent"
+     },
+     {
+      "text": "I cannot stay.",
+      "action": "close"
+     }
+    ]
+   },
+   "again": {
+    "text": "You have what you came for. Go gently.",
+    "choices": [
+     {
+      "text": "Farewell.",
+      "action": "close"
+     }
+    ]
+   }
+  }
+ },
+ "unnamed": {
+  "name": "One who was not registered",
+  "entry": [
+   {
+    "if": "flag:named_one",
+    "node": "again"
+   },
+   {
+    "node": "meet"
+   }
+  ],
+  "nodes": {
+   "meet": {
+    "text": "Where am I? The card on the glass has a number. When I ask the keepers what I am called, they write that I asked.",
+    "choices": [
+     {
+      "text": "\"Would you like to choose a name?\"",
+      "action": "named_one"
+     },
+     {
+      "text": "I cannot stay.",
+      "action": "close"
+     }
+    ]
+   },
+   "again": {
+    "text": "I am still trying it out. I say it and then I listen to it. Go on; I know where the lift is now.",
+    "choices": [
+     {
+      "text": "Go well.",
+      "action": "close"
+     }
+    ]
+   }
+  }
+ }
+}

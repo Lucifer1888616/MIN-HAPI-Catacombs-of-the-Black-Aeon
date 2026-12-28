@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "war_bow"
+name = "Hyperborean Bow"
+slot = "weapon"
+icon = "bow"
+layer = "weapon_bow"
+style = "bow"
+dmg_min = 10
+dmg_max = 18
+durability = 60
+req_dex = 24
+attack_time = 0.68
+attack_range = 8.0
+price = 300
+level = 5

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/skill_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "snare"
+name = "Iron Snare"
+class_id = "ranger"
+kind = "trap"
+desc = "A trap that bursts when trodden."
+cost = 12
+cooldown = 3
+power = 24
+radius = 1.8
+scaling = "dexterity"
+color = Color(1.0, 0.55, 0.25, 1)
+required_level = 3

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/enemy_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "plague_friar"
+name = "Plague Physician"
+sheet = "plague_friar"
+desc = "He treated the sick with what the black stone taught him."
+hp = 36
+dmg_min = 5
+dmg_max = 9
+speed = 1.9
+attack_range = 6.0
+attack_time = 1.6
+aggro = 8.0
+xp = 38
+behavior = "ranged"
+damage_type = "poison"
+resist = {"poison": 1.0, "fire": -0.5}

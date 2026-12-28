@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "mace"
+name = "Flanged Mace"
+slot = "weapon"
+icon = "mace"
+layer = "weapon_mace"
+dmg_min = 7
+dmg_max = 12
+durability = 60
+req_str = 18
+attack_time = 0.72
+price = 150
+level = 2

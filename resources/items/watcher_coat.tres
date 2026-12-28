@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "watcher_coat"
+name = "Coat of the Long Watch"
+slot = "body"
+icon = "leather"
+layer = "body_leather"
+armor = 40
+durability = 100
+price = 1400
+level = 18
+bonuses = {"crit": 6, "move_speed": 8}

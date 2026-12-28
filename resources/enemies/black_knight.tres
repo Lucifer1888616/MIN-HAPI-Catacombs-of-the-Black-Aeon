@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/enemy_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "black_knight"
+name = "Hollow Knight"
+sheet = "black_knight"
+desc = "He swore to a king, and kept swearing after the king was gone. Lightning-slow, very hard."
+hp = 72
+dmg_min = 8
+dmg_max = 15
+armor = 18
+speed = 2.0
+attack_time = 1.25
+xp = 52
+resist = {"poison": 0.5, "sacred": -0.25}

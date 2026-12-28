@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/skill_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "flowing"
+name = "Flowing Form"
+class_id = "ascetic"
+kind = "passive"
+desc = "+7% attack speed and +2% block per rank."
+passive = {"attack_speed": 7, "block": 2}
+required_level = 4

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/skill_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "steadfast"
+name = "Steadfast Vigil"
+class_id = "knight"
+kind = "passive"
+desc = "Heal 0.5 a second, +4 shadow resistance per rank."
+passive = {"hp_regen": 0.5, "resist_shadow": 4}
+requires = "iron_faith"
+required_level = 12

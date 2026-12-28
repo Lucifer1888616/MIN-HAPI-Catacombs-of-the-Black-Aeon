@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "sun_khopesh"
+name = "Sunforged Khopesh"
+slot = "weapon"
+icon = "khopesh"
+layer = "weapon_khopesh"
+dmg_min = 14
+dmg_max = 26
+durability = 70
+req_str = 26
+price = 700
+level = 10

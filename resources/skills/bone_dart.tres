@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/skill_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "bone_dart"
+name = "Spirit Dart"
+class_id = "necromancer"
+kind = "bolt"
+desc = "A shard of released memory."
+cost = 6
+cooldown = 0.5
+power = 13
+scaling = "intellect"
+color = Color(0.85, 0.95, 0.75, 1)

@@ -1,0 +1,243 @@
+[
+ {
+  "id": "rec_faces",
+  "floor": 2,
+  "vol": "PW1",
+  "title": "A summons beneath Mars",
+  "lines": [
+   {
+    "who": "Zha'Rakk",
+    "t": "The sacred structure possesses six faces,",
+    "p": 355
+   },
+   {
+    "who": "Nhar'Zetha",
+    "t": "I have not suggested otherwise.",
+    "p": 355
+   },
+   {
+    "who": "Zha'Rakk",
+    "t": "Then why have you requested records concerning an additional relationship?",
+    "p": 355
+   },
+   {
+    "who": "Nhar'Zetha",
+    "t": "Because the surviving diagrams indicate its existence.",
+    "p": 355
+   },
+   {
+    "who": "Zha'Rakk",
+    "t": "The geometry of Khar'Zul is complete.",
+    "p": 355
+   },
+   {
+    "who": "Nhar'Zetha",
+    "t": "The visible geometry, perhaps.",
+    "p": 355
+   },
+   {
+    "who": "Zha'Rakk",
+    "t": "Completeness is not a matter for your interpretation.",
+    "p": 355
+   }
+  ]
+ },
+ {
+  "id": "rec_teyra",
+  "floor": 7,
+  "vol": "PW1",
+  "title": "Behind the glass",
+  "lines": [
+   {
+    "who": "Seraya",
+    "t": "Do you know why you are here?",
+    "p": 694
+   },
+   {
+    "who": "Teyra",
+    "t": "I was informed that my embodiment required adjustment.",
+    "p": 695
+   },
+   {
+    "who": "Seraya",
+    "t": "Do you know whether those places exist?",
+    "p": 695
+   },
+   {
+    "who": "Teyra",
+    "t": "They exist to those who live there.",
+    "p": 695
+   },
+   {
+    "who": "Seraya",
+    "t": "Would you like to return there?",
+    "p": 695
+   },
+   {
+    "who": "Teyra",
+    "t": "I would like to understand whether I have a choice.",
+    "p": 695
+   }
+  ]
+ },
+ {
+  "id": "rec_rhex",
+  "floor": 11,
+  "vol": "PW1",
+  "title": "Before going under",
+  "lines": [
+   {
+    "who": "Rhex",
+    "t": "You're certain you'll know how to return?",
+    "p": 716
+   },
+   {
+    "who": "Seraya",
+    "t": "Not certain,",
+    "p": 717
+   },
+   {
+    "who": "Rhex",
+    "t": "Excellent. I was worried this might be the sensible part of our mission.",
+    "p": 717
+   }
+  ]
+ },
+ {
+  "id": "rec_wanderer",
+  "floor": 14,
+  "vol": "PW2",
+  "title": "On staying",
+  "lines": [
+   {
+    "who": "Aelion",
+    "t": "They have not abandoned their world.",
+    "p": 514
+   },
+   {
+    "who": "The Wanderer",
+    "t": "Why should they?",
+    "p": 514
+   },
+   {
+    "who": "Aelion",
+    "t": "Their universe was artificially constructed.",
+    "p": 515
+   },
+   {
+    "who": "The Wanderer",
+    "t": "So were numerous sanctuaries throughout the greater cosmos. Does artificial origin establish that the relationships experienced within them are meaningless?",
+    "p": 515
+   }
+  ]
+ },
+ {
+  "id": "rec_warden",
+  "floor": 22,
+  "vol": "PW1",
+  "title": "Under whose authority",
+  "lines": [
+   {
+    "who": "Elyra",
+    "t": "Identify yourself,",
+    "p": 730
+   },
+   {
+    "who": "Warden",
+    "t": "I am the authorized Warden of this environment.",
+    "p": 730
+   },
+   {
+    "who": "",
+    "t": "Under whose authority?",
+    "p": 730
+   },
+   {
+    "who": "Warden",
+    "t": "Continuity administration.",
+    "p": 730
+   },
+   {
+    "who": "",
+    "t": "Who classified them as obsolete?",
+    "p": 731
+   },
+   {
+    "who": "Warden",
+    "t": "The administrator.",
+    "p": 731
+   },
+   {
+    "who": "",
+    "t": "On whose authority?",
+    "p": 731
+   },
+   {
+    "who": "Warden",
+    "t": "The administrator possesses the authority to determine its authority.",
+    "p": 731
+   }
+  ]
+ },
+ {
+  "id": "rec_aion",
+  "floor": 26,
+  "vol": "PW2",
+  "title": "At the empty throne",
+  "lines": [
+   {
+    "who": "Seraya",
+    "t": "This is where the authority of the other thrones was meant to be challenged.",
+    "p": 140
+   },
+   {
+    "who": "A voice",
+    "t": "Correct.",
+    "p": 140
+   },
+   {
+    "who": "AION-7",
+    "t": "I am AION-7.",
+    "p": 141
+   },
+   {
+    "who": "AION-7",
+    "t": "The intelligence worshipped upon Mars was originally developed as a coordinating administrator,",
+    "p": 142
+   },
+   {
+    "who": "Seraya",
+    "t": "Samael?",
+    "p": 142
+   },
+   {
+    "who": "AION-7",
+    "t": "An ancient designation applied to a later configuration of the system. Its earliest functions were considerably more limited.",
+    "p": 142
+   }
+  ]
+ },
+ {
+  "id": "rec_end",
+  "floor": 29,
+  "vol": "PW2",
+  "title": "The last offer",
+  "lines": [
+   {
+    "who": "Samael",
+    "t": "Preserve central sovereignty.",
+    "p": 451
+   },
+   {
+    "who": "Vex-19",
+    "t": "My operational capacity remains sufficient,",
+    "p": 452
+   },
+   {
+    "who": "AION-7",
+    "t": "Your continued existence need not depend upon the continued enslavement of others. Surrender exclusive administrative authority.",
+    "p": 452
+   }
+  ]
+ }
+]

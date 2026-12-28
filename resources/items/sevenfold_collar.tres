@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "sevenfold_collar"
+name = "Wesekh of the Sevenfold Goddess"
+slot = "amulet"
+icon = "amulet"
+unique_rarity = 4
+set_id = "sevenfold"
+price = 700
+bonuses = {"max_hp": 20, "max_spirit": 20}

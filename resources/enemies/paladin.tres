@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/enemy_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "paladin"
+name = "The Headless Paladin"
+sheet = "paladin"
+desc = "Sir Aldren kept his oath past the loss of his head. Nobody released him from it."
+frame = 128
+hp = 440
+dmg_min = 8
+dmg_max = 14
+armor = 14
+speed = 2.1
+attack_range = 2.0
+attack_time = 1.35
+aggro = 9.0
+xp = 1400
+behavior = "boss"
+resist = {"poison": 1.0, "physical": 0.15, "sacred": -0.25}

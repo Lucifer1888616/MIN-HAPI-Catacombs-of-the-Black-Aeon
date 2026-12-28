@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/enemy_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ghoul"
+name = "Plague Wretch"
+sheet = "ghoul"
+desc = "Slow, swollen and poisonous. Fire is a mercy."
+hp = 48
+dmg_min = 4
+dmg_max = 9
+speed = 1.6
+attack_time = 1.2
+xp = 28
+damage_type = "poison"
+resist = {"poison": 1.0, "fire": -0.5}

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ankh_staff"
+name = "Ceremonial Staff"
+slot = "weapon"
+icon = "staff"
+layer = "weapon_staff"
+style = "staff"
+dmg_min = 6
+dmg_max = 12
+durability = 50
+req_int = 22
+attack_time = 0.66
+attack_range = 1.6
+price = 280
+level = 5
+bonuses = {"spell_power": 25}

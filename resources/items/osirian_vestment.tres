@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "osirian_vestment"
+name = "Vestments of the Osirian Hierophant"
+slot = "body"
+icon = "robe"
+unique_rarity = 4
+set_id = "osirian"
+layer = "body_robe_white"
+armor = 9
+durability = 45
+price = 650
+bonuses = {"spell_power": 30, "max_spirit": 30}

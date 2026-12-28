@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/enemy_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "amphibinoid"
+name = "Amphibinoid Sentinel"
+sheet = "amphibinoid"
+desc = "A soldier of the Martian occupation beneath the realm. No demon: a jailer."
+hp = 70
+dmg_min = 8
+dmg_max = 14
+armor = 8
+speed = 2.4
+attack_time = 1.05
+xp = 55
+resist = {"poison": 0.5, "fire": -0.25}

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "black_iron_blade"
+name = "Saturnian Black Iron Blade"
+slot = "weapon"
+icon = "sword"
+unique_rarity = 5
+set_id = "black_iron"
+layer = "weapon_sword"
+dmg_min = 14
+dmg_max = 26
+durability = 80
+req_str = 20
+price = 1100
+level = 4
+bonuses = {"crit": 8, "corruption_resist": -25}
+desc = "It is eager. That is the trouble with it."

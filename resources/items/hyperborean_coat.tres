@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "hyperborean_coat"
+name = "Hyperborean Guardian's Coat"
+slot = "body"
+icon = "leather"
+unique_rarity = 4
+set_id = "hyperborean"
+layer = "body_leather"
+armor = 16
+durability = 60
+price = 600
+bonuses = {"dexterity": 6, "move_speed": 8}

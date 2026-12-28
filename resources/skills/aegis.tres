@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/skill_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "aegis"
+name = "Aegis of Equanimity"
+class_id = "knight"
+kind = "ward"
+desc = "A barrier that absorbs harm."
+cost = 18
+cooldown = 12
+power = 30
+scaling = "willpower"
+color = Color(0.35, 1.0, 0.65, 1)
+required_level = 6

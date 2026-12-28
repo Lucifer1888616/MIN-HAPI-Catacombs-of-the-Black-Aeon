@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ClassDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/class_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "hierophant"
+name = "Hierophant"
+desc = "Healer and purifier who wields emerald divine light."
+attributes = {"strength": 14, "dexterity": 14, "vitality": 20, "intellect": 22, "willpower": 26, "discernment": 14}
+growth = {"willpower": 2, "intellect": 2, "vitality": 1}
+start_items = PackedStringArray("staff", "linen_robe")
+skills = PackedStringArray("emerald_bolt", "renewal", "purification", "sacred_barrier", "litany", "radiance", "mercy_well", "emerald_focus")
+body_layer = "robe_white"
+head_layer = "bare"

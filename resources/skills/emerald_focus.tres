@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/skill_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "emerald_focus"
+name = "Emerald Focus"
+class_id = "hierophant"
+kind = "passive"
+desc = "+0.4 spirit a second, +2% critical per rank."
+passive = {"spirit_regen": 0.4, "crit": 2}
+requires = "emerald_bolt"
+required_level = 6

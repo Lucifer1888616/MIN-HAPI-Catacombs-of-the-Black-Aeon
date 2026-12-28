@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "chain"
+name = "Chain Hauberk"
+slot = "body"
+icon = "chain"
+layer = "body_chain"
+armor = 14
+durability = 55
+req_str = 18
+price = 220
+level = 3

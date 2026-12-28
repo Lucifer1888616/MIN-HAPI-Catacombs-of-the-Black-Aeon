@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "khar_glaive"
+name = "Seth-Khar's Glaive"
+slot = "weapon"
+icon = "axe"
+unique_rarity = 5
+set_id = ""
+layer = "weapon_axe"
+dmg_min = 28
+dmg_max = 58
+durability = 110
+req_str = 40
+attack_time = 0.72
+price = 2600
+level = 16
+bonuses = {"damage_pct": 12}

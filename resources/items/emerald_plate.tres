@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "emerald_plate"
+name = "Cuirass of the Emerald Paladin"
+slot = "body"
+icon = "plate"
+unique_rarity = 5
+set_id = "emerald"
+layer = "body_plate"
+armor = 30
+durability = 90
+req_str = 24
+price = 900
+level = 4
+bonuses = {"vitality": 6, "resist_shadow": 20}

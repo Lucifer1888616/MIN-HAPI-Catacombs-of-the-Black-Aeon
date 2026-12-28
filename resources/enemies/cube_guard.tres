@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/enemy_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "cube_guard"
+name = "Black Cube Guardian"
+sheet = "cube_guard"
+desc = "A splinter of the Saturnian lock, set to keep itself."
+hp = 96
+dmg_min = 13
+dmg_max = 20
+armor = 16
+speed = 1.8
+attack_range = 6.0
+attack_time = 1.8
+aggro = 8.0
+xp = 80
+behavior = "ranged"
+damage_type = "shadow"
+resist = {"shadow": 1.0, "poison": 1.0, "sacred": -0.5}

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/enemy_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "archon"
+name = "Archonic Apparition"
+sheet = "archon"
+desc = "A minister of the idea that someone must rule."
+hp = 180
+dmg_min = 25
+dmg_max = 38
+speed = 2.3
+attack_range = 6.5
+attack_time = 1.5
+aggro = 8.5
+xp = 250
+behavior = "ranged"
+damage_type = "shadow"
+resist = {"shadow": 1.0, "poison": 1.0, "sacred": -0.5}

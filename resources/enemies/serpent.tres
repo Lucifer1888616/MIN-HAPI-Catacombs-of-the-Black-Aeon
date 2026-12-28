@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/enemy_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "serpent"
+name = "The Serpent of the Frozen Temple"
+sheet = "serpent"
+desc = "Once the temple's guardian. A shard of black stone is lodged behind its crest."
+frame = 128
+hp = 600
+dmg_min = 9
+dmg_max = 15
+armor = 10
+speed = 2.0
+attack_range = 2.4
+attack_time = 1.3
+aggro = 10.0
+xp = 3200
+behavior = "boss"
+damage_type = "frost"
+resist = {"frost": 1.0, "poison": 0.5, "fire": -0.25}

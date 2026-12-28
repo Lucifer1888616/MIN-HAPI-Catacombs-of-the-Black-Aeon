@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ClassDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/class_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "knight"
+name = "Knight of Min-Hapi"
+desc = "Heavy armour, sword and shield. Holds the line with sacred melee arts."
+attributes = {"strength": 26, "dexterity": 18, "vitality": 26, "intellect": 10, "willpower": 14, "discernment": 10}
+growth = {"strength": 2, "vitality": 2, "dexterity": 1}
+start_items = PackedStringArray("short_sword", "kite_shield", "chain", "iron_helm")
+skills = PackedStringArray("sacred_strike", "sweeping_arms", "aegis", "iron_faith", "sword_discipline", "bulwark", "consecrated_arm", "steadfast")
+body_layer = "chain"
+head_layer = "bare"

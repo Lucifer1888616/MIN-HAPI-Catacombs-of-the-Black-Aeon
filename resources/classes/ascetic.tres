@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ClassDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/class_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ascetic"
+name = "Ascetic of the Logos"
+desc = "Disciplined fighter of staff and stillness."
+attributes = {"strength": 22, "dexterity": 24, "vitality": 24, "intellect": 12, "willpower": 22, "discernment": 16}
+growth = {"dexterity": 2, "willpower": 2, "strength": 1}
+start_items = PackedStringArray("staff")
+skills = PackedStringArray("palm", "meditate", "whirl", "unshaken", "flowing", "iron_palm", "still_water", "wheel_master")
+body_layer = "ascetic"
+head_layer = "shaved"

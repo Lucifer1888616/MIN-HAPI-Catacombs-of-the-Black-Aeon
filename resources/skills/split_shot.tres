@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/skill_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "split_shot"
+name = "Sevenfold Volley"
+class_id = "ranger"
+kind = "volley"
+desc = "Loose a fan of arrows."
+cost = 10
+cooldown = 1.6
+power = 0.85
+scaling = "dexterity"
+color = Color(0.6, 0.85, 1.0, 1)

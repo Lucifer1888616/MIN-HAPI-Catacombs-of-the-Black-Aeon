@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "crystal_staff"
+name = "Agarthan Staff"
+slot = "weapon"
+icon = "staff"
+layer = "weapon_staff"
+style = "staff"
+dmg_min = 12
+dmg_max = 22
+durability = 65
+req_int = 30
+attack_time = 0.64
+attack_range = 1.6
+price = 720
+level = 10
+bonuses = {"spell_power": 45}

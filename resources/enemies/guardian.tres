@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/enemy_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "guardian"
+name = "The Architect's Guardian"
+sheet = "guardian"
+desc = "Built to keep anyone from the plans, its maker included."
+frame = 128
+behavior = "boss"
+aggro = 10.0
+hp = 950
+dmg_min = 14
+dmg_max = 22
+armor = 20
+speed = 2.6
+attack_range = 2.4
+attack_time = 1.1
+xp = 15000
+damage_type = "sacred"
+resist = {"poison": 0.5, "frost": 0.5}

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/enemy_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "abomination"
+name = "The Sevenfold Abomination"
+sheet = "abomination"
+desc = "The vat-priests tried to grow a goddess they could own. It did not ask to be made."
+frame = 128
+behavior = "boss"
+aggro = 10.0
+hp = 700
+dmg_min = 13
+dmg_max = 21
+armor = 10
+speed = 1.9
+attack_range = 2.2
+attack_time = 1.3
+xp = 6000
+resist = {"poison": 1.0, "fire": -0.25}

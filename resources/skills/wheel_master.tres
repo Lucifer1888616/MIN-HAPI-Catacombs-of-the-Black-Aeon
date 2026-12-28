@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/skill_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "wheel_master"
+name = "Master of the Wheel"
+class_id = "ascetic"
+kind = "passive"
+desc = "+4% attack speed, +2% critical per rank."
+passive = {"attack_speed": 4, "crit": 2}
+requires = "whirl"
+required_level = 10

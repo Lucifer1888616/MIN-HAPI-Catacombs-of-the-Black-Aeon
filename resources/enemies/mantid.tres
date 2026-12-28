@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/enemy_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "mantid"
+name = "Mantid Artificer"
+sheet = "mantid"
+desc = "One of the builders. It defends the work, not the reason for it."
+hp = 72
+dmg_min = 11
+dmg_max = 19
+armor = 8
+speed = 3.1
+attack_time = 0.9
+aggro = 8.0
+xp = 66
+resist = {"poison": 0.5, "frost": -0.25}

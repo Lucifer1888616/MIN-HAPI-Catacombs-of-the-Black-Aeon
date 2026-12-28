@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/skill_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "windborne"
+name = "Windborne"
+class_id = "ranger"
+kind = "passive"
+desc = "+3% movement, +2% block per rank."
+passive = {"move_speed": 3, "block": 2}
+requires = "roll"
+required_level = 12

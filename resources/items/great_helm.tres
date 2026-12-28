@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "great_helm"
+name = "Great Helm"
+slot = "head"
+icon = "helm"
+layer = "head_greathelm"
+armor = 10
+durability = 55
+req_str = 22
+price = 210
+level = 4

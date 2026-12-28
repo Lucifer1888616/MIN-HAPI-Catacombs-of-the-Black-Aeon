@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/enemy_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "hatchling"
+name = "Vault Hatchling"
+sheet = "hatchling"
+desc = "Newly decanted, and already given orders."
+hp = 62
+dmg_min = 11
+dmg_max = 17
+speed = 3.5
+attack_time = 0.75
+aggro = 8.5
+xp = 90
+resist = {"poison": 0.5, "frost": -0.5}

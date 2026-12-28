@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/skill_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "tide_lord"
+name = "Keeper of the Tide"
+class_id = "necromancer"
+kind = "passive"
+desc = "+12 health, +6 poison resistance per rank."
+passive = {"max_hp": 12, "resist_poison": 6}
+requires = "reaping"
+required_level = 12

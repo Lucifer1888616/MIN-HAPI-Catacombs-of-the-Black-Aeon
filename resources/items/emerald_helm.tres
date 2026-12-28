@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "emerald_helm"
+name = "Helm of the Emerald Paladin"
+slot = "head"
+icon = "helm"
+unique_rarity = 5
+set_id = "emerald"
+layer = "head_greathelm"
+armor = 12
+durability = 70
+req_str = 20
+price = 600
+level = 3
+bonuses = {"strength": 4}

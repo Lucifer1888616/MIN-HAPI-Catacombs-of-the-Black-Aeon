@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "seer_robe"
+name = "Seer's Mantle"
+slot = "body"
+icon = "robe"
+layer = "body_robe_dark"
+armor = 4
+durability = 30
+price = 70
+bonuses = {"max_spirit": 10}

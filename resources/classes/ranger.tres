@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ClassDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/class_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ranger"
+name = "Hyperborean Ranger"
+desc = "Swift wilderness warrior of bow and snare."
+attributes = {"strength": 18, "dexterity": 28, "vitality": 20, "intellect": 12, "willpower": 14, "discernment": 18}
+growth = {"dexterity": 3, "vitality": 1, "discernment": 1}
+start_items = PackedStringArray("hunting_bow", "leather", "hood")
+skills = PackedStringArray("split_shot", "snare", "roll", "keen_eye", "fleet", "marksman", "trapcraft", "windborne")
+body_layer = "leather"
+head_layer = "bare"

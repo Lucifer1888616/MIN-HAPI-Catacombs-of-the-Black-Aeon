@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/enemy_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "hierophant"
+name = "The Martian Hierophant"
+sheet = "hierophant"
+desc = "Keeper of the relics of a dead world, certain it died correctly."
+frame = 128
+behavior = "boss"
+aggro = 10.0
+hp = 720
+dmg_min = 13
+dmg_max = 21
+armor = 14
+speed = 1.8
+attack_range = 6.5
+attack_time = 1.6
+xp = 9000
+damage_type = "fire"
+resist = {"fire": 0.75, "shadow": 0.5, "sacred": -0.25}

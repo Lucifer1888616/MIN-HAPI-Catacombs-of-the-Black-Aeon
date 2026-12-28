@@ -1,0 +1,449 @@
+{
+ "abbot": {
+  "title": "The Abbot of Ashes falls",
+  "quest": [
+   "ashes",
+   2
+  ],
+  "xp": 0,
+  "text": "The fire gutters. In it an old man kneels, still trying to shield the stone with his body. \"If it is not absolute,\" he asks, \"then what did I burn them for?\"",
+  "after": "The black monolith still stands: one hinge of a far larger enclosure.\n\nReturn to Moshe Reed by the portal.",
+  "after_title": "The Chapter House is silent",
+  "choices": [
+   {
+    "fate": "released",
+    "label": "Answer him gently, and release his spirit",
+    "devote": {
+     "liberation": 4,
+     "compassion": 2
+    },
+    "result": "His last breath carried thanks. Somewhere a lamp that had been cold grows warm."
+   },
+   {
+    "fate": "destroyed",
+    "label": "Scatter the ashes and take his relic-gold",
+    "gold": 500,
+    "corruption": 30,
+    "result": "The gold is heavy. The question he asked stays in the room, unanswered."
+   }
+  ]
+ },
+ "paladin": {
+  "title": "The Headless Paladin kneels",
+  "quest": [
+   "blackened",
+   3
+  ],
+  "xp": 300,
+  "text": "Sir Aldren goes down on one knee, sword still raised toward the empty chair. The green fire at his neck turns to you and waits for an order.",
+  "after": "A stair opens behind the throne, leading toward the Plague Monastery.",
+  "after_title": "The throne is empty",
+  "choices": [
+   {
+    "fate": "restored",
+    "label": "Set his head in his hands and tell him the king is dead",
+    "needs": "paladin_head",
+    "devote": {
+     "liberation": 4,
+     "compassion": 3
+    },
+    "item": "emerald_plate",
+    "result": "\"Then I am released,\" says the mouth. He leaves his cuirass on the steps, neatly, and is not there."
+   },
+   {
+    "fate": "vigil",
+    "label": "Keep vigil beside him until the fire gutters",
+    "devote": {
+     "equanimity": 3,
+     "liberation": 1
+    },
+    "item": "emerald_helm",
+    "result": "You do not hurry him. It takes most of the night. His helm remains."
+   },
+   {
+    "fate": "broken",
+    "label": "Strike him down and loot the throne",
+    "gold": 700,
+    "corruption": 25,
+    "result": "The oath breaks before the man does. You hear it for a long time."
+   }
+  ]
+ },
+ "inquisitor": {
+  "title": "The Crimson Inquisitor falls",
+  "quest": [
+   "blackened",
+   5
+  ],
+  "xp": 400,
+  "text": "Her blindfold slips. She will not open her eyes. Beside her lies the ledger: every name, every doubt. \"Without it,\" she says, \"who will know what anyone believes?\"",
+  "after": "Beneath the tribunal a stair descends into the Necropolis.",
+  "after_title": "The questioning is over",
+  "choices": [
+   {
+    "fate": "returned",
+    "label": "Keep the ledger and carry each name home",
+    "devote": {
+     "interdependence": 3,
+     "wisdom": 2
+    },
+    "result": "It will take years. Families will learn what became of their own."
+   },
+   {
+    "fate": "burned",
+    "label": "Burn it, so no one can be accused from it again",
+    "devote": {
+     "compassion": 3,
+     "liberation": 2
+    },
+    "result": "The pages curl. Some who are waiting will never be told, and no one else will be taken."
+   },
+   {
+    "fate": "kept",
+    "label": "Keep the ledger for your own use",
+    "gold": 600,
+    "corruption": 35,
+    "result": "Knowing what people fear is very useful. You notice that you have thought so."
+   }
+  ]
+ },
+ "seal": {
+  "title": "The Seal Beneath the Dead",
+  "quest": [
+   "blackened",
+   6
+  ],
+  "xp": 600,
+  "text": "A lock of black stone, and through it a calm, courteous voice. \"I am Malachar. You have freed a few. I hold the rest by their wish to be certain. Break this if you like. I have only to wait until you want to be certain too.\"",
+  "after": "Far to the north, something that was shut now stands open: the road to Hyperborea.\n\nReturn to King Sir Jacob.",
+  "after_title": "The seal is broken",
+  "choices": [
+   {
+    "fate": "broken",
+    "label": "Break the seal",
+    "devote": {
+     "discernment": 3,
+     "equanimity": 2
+    },
+    "result": "Nothing absolute was behind it: only hinges, made things, and they give."
+   }
+  ]
+ },
+ "serpent": {
+  "title": "The Serpent lays down its head",
+  "quest": [
+   "frontier",
+   3
+  ],
+  "xp": 600,
+  "text": "The great head comes to rest on the temple floor, breathing frost. Behind the crest the black shard pulses, and each pulse makes the creature flinch.",
+  "after": "Behind the altar a stair of blue stone leads to the Observatory.",
+  "after_title": "The temple grows warm",
+  "choices": [
+   {
+    "fate": "healed",
+    "label": "Hold the Sun Stone to the wound and draw the shard out",
+    "needs": "sun_stone",
+    "devote": {
+     "regeneration": 4,
+     "liberation": 3
+    },
+    "item": "serpent_scale",
+    "result": "The shard comes away like a bad tooth. The Serpent sheds one scale into your lap and sleeps, truly, for the first time in an age."
+   },
+   {
+    "fate": "soothed",
+    "label": "Sit by it and breathe slowly until it sleeps, shard and all",
+    "devote": {
+     "equanimity": 3,
+     "compassion": 2
+    },
+    "gold": 200,
+    "result": "It sleeps. It will wake in pain again one day, and someone will need to sit with it again."
+   },
+   {
+    "fate": "slain",
+    "label": "Kill it and take the temple treasure",
+    "gold": 900,
+    "corruption": 25,
+    "result": "It does not resist. The snow keeps falling on the mountain exactly as before."
+   }
+  ]
+ },
+ "malachar": {
+  "title": "Archon Malachar kneels",
+  "quest": [
+   "frontier",
+   6
+  ],
+  "xp": 1000,
+  "text": "The crown-stone above him is cracked. For the first time his voice is not calm. \"If the wall is not real,\" he says, \"then what I did to them was a choice. Do you see why I could not allow that?\"",
+  "after": "The Heart of Certainty is only a cave now.\n\nReturn to King Master Sean.",
+  "after_title": "A cave, and an old man",
+  "choices": [
+   {
+    "fate": "witnessed",
+    "label": "Stay, and let him say what he is uncertain of",
+    "devote": {
+     "wisdom": 4,
+     "compassion": 3
+    },
+    "result": "It comes out badly, in pieces, for hours. None of it is forgiveness. It is the first true thing he has said."
+   },
+   {
+    "fate": "unmade",
+    "label": "Break the crown-stone and send him out an ordinary man",
+    "devote": {
+     "liberation": 4,
+     "equanimity": 2
+    },
+    "item": "sun_mantle",
+    "result": "Without the stone he is small and cold. Someone in Agartha gives him a blanket. The priest's mantle stays behind, and turns green."
+   },
+   {
+    "fate": "executed",
+    "label": "End him here and take his hoard",
+    "gold": 1500,
+    "corruption": 35,
+    "result": "He seems almost grateful. That should trouble you, and it does."
+   }
+  ]
+ },
+ "abomination": {
+  "title": "The Abomination sinks down",
+  "quest": [
+   "dominion",
+   3
+  ],
+  "xp": 1000,
+  "text": "Its seven limbs fold, none in time with the others. Three eyes look at you with no hatred in them at all, only the question of what it is for.",
+  "after_title": "The cradle is empty",
+  "after": "A service lift beyond the cradle goes down toward the Fortress.",
+  "choices": [
+   {
+    "fate": "comforted",
+    "label": "Stay with it until it stops, so it does not die alone",
+    "devote": {
+     "compassion": 4,
+     "equanimity": 2
+    },
+    "item": "cradle_ring",
+    "result": "It takes one of your fingers in one of its hands. After a while there is nothing holding on. A ring the keepers gave it is in your palm."
+   },
+   {
+    "fate": "released",
+    "label": "Perform the Osirian rite for its release",
+    "devote": {
+     "regeneration": 3,
+     "liberation": 3
+    },
+    "item": "cradle_ring",
+    "result": "Nothing made it a mistake to exist, you tell it, and see it believe you."
+   },
+   {
+    "fate": "burned",
+    "label": "Burn the cradle and everything in it",
+    "gold": 1200,
+    "corruption": 25,
+    "result": "It does not try to get out."
+   }
+  ]
+ },
+ "sethkhar": {
+  "title": "Seth-Khar drops the glaive",
+  "quest": [
+   "dominion",
+   5
+  ],
+  "xp": 1500,
+  "text": "\"I have held this post four hundred and six years,\" the Commander says from one knee. \"No relief. No word. If I leave it, what was it for?\"",
+  "after_title": "The garrison stands down",
+  "after": "The fortress gates are open. Beyond them lies the Martian Reliquary.",
+  "choices": [
+   {
+    "fate": "relieved",
+    "label": "\"The war is over. I relieve you. Take your people home.\"",
+    "devote": {
+     "compassion": 3,
+     "interdependence": 4
+    },
+    "item": "khar_glaive",
+    "result": "You tell him the Emperor fell, that the prince Sethrak would not take the throne back, that there is an Amphibinoid Commonwealth now. He is a long time answering. Then he salutes, lays the glaive at your feet and goes to wake his soldiers."
+   },
+   {
+    "fate": "bound",
+    "label": "Require him to open every vat and answer to the surface",
+    "devote": {
+     "discernment": 3,
+     "equanimity": 3
+    },
+    "gold": 800,
+    "result": "He agrees, stiffly. It will be a hard peace with much to answer for, and it will be a peace."
+   },
+   {
+    "fate": "executed",
+    "label": "End the occupation by ending him",
+    "gold": 2000,
+    "corruption": 30,
+    "result": "His soldiers watch you do it. They will remember what the surface is like."
+   }
+  ]
+ },
+ "hierophant": {
+  "title": "The Hierophant's crown falls",
+  "quest": [
+   "dominion",
+   6
+  ],
+  "xp": 2000,
+  "text": "Among the reliquaries of an empty planet the old priest asks only that you not disturb the stillness.",
+  "after_title": "The litany ends",
+  "after": "The last reliquary swings aside onto a stair of black iron.",
+  "choices": [
+   {
+    "fate": "mourned",
+    "label": "Read aloud the names of the Red World's dead",
+    "devote": {
+     "wisdom": 3,
+     "compassion": 3
+    },
+    "item": "ares_seal",
+    "result": "It takes a long while. Somewhere in it he begins to weep, which is not stillness, and he does not stop."
+   },
+   {
+    "fate": "emptied",
+    "label": "Open the reliquaries and let the dead be ordinary dead",
+    "devote": {
+     "liberation": 4,
+     "regeneration": 2
+    },
+    "item": "ares_seal",
+    "result": "Dust, mostly. Dust can go back into things."
+   },
+   {
+    "fate": "looted",
+    "label": "Strip the reliquaries",
+    "gold": 2800,
+    "corruption": 30,
+    "result": "They are very rich. No one is left to object."
+   }
+  ]
+ },
+ "machine_god": {
+  "title": "The Machine God slows",
+  "quest": [
+   "dominion",
+   8
+  ],
+  "xp": 2500,
+  "text": "The black core hangs in its broken choir, still insisting: THERE IS NO OTHER WAY FOR THINGS TO BE.",
+  "after_title": "The choir falls silent",
+  "after": "With the engine stopped, a sealed door to the Mantid chambers has lost its power.",
+  "choices": [
+   {
+    "fate": "disassembled",
+    "label": "Take it apart, piece by piece, to show it has pieces",
+    "devote": {
+     "wisdom": 3,
+     "discernment": 4
+    },
+    "gold": 1000,
+    "result": "Cog, spindle, lamp, stone. At the end there is a tidy floor and nothing left over that was God."
+   },
+   {
+    "fate": "stilled",
+    "label": "Sit before it in silence until the insisting stops",
+    "devote": {
+     "equanimity": 5
+    },
+    "result": "It repeats itself nine hundred times to someone who neither argues nor agrees. It cannot think of anything else to do, and stops."
+   },
+   {
+    "fate": "harnessed",
+    "label": "Keep the core for the power in it",
+    "gold": 2500,
+    "corruption": 45,
+    "result": "It is very quiet in your pack. It is certain you will find a use for it."
+   }
+  ]
+ },
+ "guardian": {
+  "title": "The Guardian folds its wings",
+  "quest": [
+   "dominion",
+   10
+  ],
+  "xp": 3000,
+  "text": "Behind it lie the plans of Aethyra, every hinge and lock. The Silent Architect waits at the door and does not ask.",
+  "after_title": "The plans are in your hands",
+  "after": "The plans are the end of this road. Return to Moshe Reed.",
+  "choices": [
+   {
+    "fate": "shared",
+    "label": "Carry the plans to the surface for everyone to read",
+    "devote": {
+     "interdependence": 4,
+     "wisdom": 3
+    },
+    "item": "plan_lens",
+    "result": "A lock that everyone understands is a different kind of thing from a lock. The Architect inclines its head."
+   },
+   {
+    "fate": "destroyed",
+    "label": "Destroy them, so that no one can build it again",
+    "devote": {
+     "liberation": 5
+    },
+    "gold": 1000,
+    "result": "The Architect watches its life's work burn. \"I remember it,\" it says. \"That is a condition too.\""
+   },
+   {
+    "fate": "hoarded",
+    "label": "Keep them for yourself",
+    "gold": 3000,
+    "corruption": 40,
+    "result": "You could build one now. You find you have already thought about where."
+   }
+  ]
+ },
+ "regent": {
+  "title": "The Regent cannot rise",
+  "quest": [
+   "aeon",
+   6
+  ],
+  "xp": 5000,
+  "text": "The seat is still there. What answers from it is small now, a last instance of Samael's administration, repeating the only command it was never relieved of. \"Preserve central sovereignty,\" it says. \"If no one does, how will things stay as they are?\"",
+  "after_title": "The Enclosure is open",
+  "after": "Return to the Sanctuary. Moshe Reed will want to hear it.",
+  "choices": [
+   {
+    "fate": "shared",
+    "label": "Call on all you spared, and open the Seventh Interface together",
+    "needs": "many_hands",
+    "locked": "(Too few were spared along the road for this)",
+    "devote": {
+     "interdependence": 5,
+     "compassion": 3
+    },
+    "result": "The old provision for review was concealed, not destroyed. It takes many hands to uncover: a knight's squire, a soldier of the red world, families with a ledger. No one of them is enough. None has to be."
+   },
+   {
+    "fate": "unmade",
+    "label": "Break the lock yourself, knowing other locks remain",
+    "devote": {
+     "liberation": 5,
+     "wisdom": 2
+    },
+    "result": "It breaks along joints that were always there. The administration comes apart into a small machine that can no longer command anyone."
+   },
+   {
+    "fate": "enthroned",
+    "label": "Sit in the empty place and keep things kindly",
+    "gold": 5000,
+    "corruption": 60,
+    "result": "It is a comfortable chair. You will only stay until things are safe."
+   }
+  ]
+ }
+}

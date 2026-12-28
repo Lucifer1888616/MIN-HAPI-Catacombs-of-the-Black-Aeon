@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "machine_plate"
+name = "Saturnine Plate"
+slot = "body"
+icon = "plate"
+layer = "body_plate"
+armor = 62
+durability = 120
+req_str = 46
+price = 2000
+level = 19

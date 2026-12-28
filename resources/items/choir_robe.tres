@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "choir_robe"
+name = "Robe of the Seventh Choir"
+slot = "body"
+icon = "robe"
+layer = "body_robe_white"
+armor = 30
+durability = 80
+price = 1450
+level = 18
+bonuses = {"spell_power": 60, "max_spirit": 50}

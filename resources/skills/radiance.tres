@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/skill_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "radiance"
+name = "Radiance"
+class_id = "hierophant"
+kind = "passive"
+desc = "+8% spell power per rank."
+passive = {"spell_power": 8}
+requires = "purification"
+required_level = 10

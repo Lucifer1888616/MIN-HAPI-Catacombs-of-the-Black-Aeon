@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "plan_lens"
+name = "The Architect's Own Lens"
+slot = "head"
+icon = "hood"
+unique_rarity = 6
+set_id = ""
+layer = "head_hood_green"
+armor = 20
+durability = 100
+price = 3200
+level = 16
+bonuses = {"discernment": 20, "crit": 8, "spell_power": 30, "max_hp": 40}

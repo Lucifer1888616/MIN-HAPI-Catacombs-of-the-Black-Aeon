@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "axe"
+name = "Crypt Axe"
+slot = "weapon"
+icon = "axe"
+layer = "weapon_axe"
+dmg_min = 6
+dmg_max = 17
+durability = 45
+req_str = 20
+attack_time = 0.75
+price = 200
+level = 4

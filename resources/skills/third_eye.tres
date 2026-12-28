@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/skill_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "third_eye"
+name = "Third Eye"
+class_id = "seer"
+kind = "passive"
+desc = "+4 discernment, +2% critical per rank."
+passive = {"discernment": 4, "crit": 2}
+requires = "unveil"
+required_level = 8

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/skill_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "unshaken"
+name = "Unshaken Mind"
+class_id = "ascetic"
+kind = "passive"
+desc = "+12 corruption resistance and +6 health per rank."
+passive = {"corruption_resist": 12, "max_hp": 6}

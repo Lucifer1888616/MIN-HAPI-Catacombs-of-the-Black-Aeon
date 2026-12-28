@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/skill_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "trapcraft"
+name = "Trapcraft"
+class_id = "ranger"
+kind = "passive"
+desc = "+3% critical, +0.3 spirit a second per rank."
+passive = {"crit": 3, "spirit_regen": 0.3}
+requires = "snare"
+required_level = 10

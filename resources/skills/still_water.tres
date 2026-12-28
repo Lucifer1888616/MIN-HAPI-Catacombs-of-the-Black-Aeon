@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/skill_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "still_water"
+name = "Still Water"
+class_id = "ascetic"
+kind = "passive"
+desc = "+0.5 spirit a second, +6 corruption resistance per rank."
+passive = {"spirit_regen": 0.5, "corruption_resist": 6}
+requires = "meditate"
+required_level = 10

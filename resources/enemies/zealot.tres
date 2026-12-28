@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/enemy_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "zealot"
+name = "Crimson Penitent"
+sheet = "zealot"
+desc = "Certain of your guilt. Certainty makes him quick."
+hp = 40
+dmg_min = 6
+dmg_max = 11
+speed = 3.0
+attack_time = 0.8
+xp = 36
+resist = {"fire": 0.5, "shadow": -0.25}

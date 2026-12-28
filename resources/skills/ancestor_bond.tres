@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/skill_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ancestor_bond"
+name = "Bond of Ancestors"
+class_id = "necromancer"
+kind = "passive"
+desc = "+12 spirit, heal 0.3 a second per rank."
+passive = {"max_spirit": 12, "hp_regen": 0.3}
+requires = "call_ba"
+required_level = 10

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "martian_blade"
+name = "Martian War Blade"
+slot = "weapon"
+icon = "sword"
+layer = "weapon_sword"
+dmg_min = 24
+dmg_max = 40
+durability = 90
+req_str = 42
+price = 1600
+level = 18

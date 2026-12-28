@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ClassDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/class_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "necromancer"
+name = "Osirian Necromancer"
+desc = "Studies death and regeneration to free corrupted spirits."
+attributes = {"strength": 14, "dexterity": 16, "vitality": 20, "intellect": 24, "willpower": 24, "discernment": 16}
+growth = {"intellect": 2, "willpower": 2, "vitality": 1}
+start_items = PackedStringArray("dagger", "seer_robe", "hood")
+skills = PackedStringArray("bone_dart", "call_ba", "reaping", "green_return", "deep_well", "bone_lore", "ancestor_bond", "tide_lord")
+body_layer = "robe_dark"
+head_layer = "bare"

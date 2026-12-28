@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/skill_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "sweeping_arms"
+name = "Sweeping Arms"
+class_id = "knight"
+kind = "arc"
+desc = "Strike every foe before you."
+cost = 14
+cooldown = 2.5
+power = 1.25
+radius = 2.0
+color = Color(1.0, 0.82, 0.4, 1)
+required_level = 3

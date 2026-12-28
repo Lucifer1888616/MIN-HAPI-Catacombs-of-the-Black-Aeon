@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "pilgrim_badge"
+name = "Scallop of the Seven Shrines"
+slot = "amulet"
+icon = "amulet"
+unique_rarity = 4
+level = 99
+price = 900
+bonuses = {"max_hp": 40, "max_spirit": 40, "corruption_resist": 15}

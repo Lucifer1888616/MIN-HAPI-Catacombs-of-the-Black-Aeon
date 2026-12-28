@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/enemy_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "shade"
+name = "Archonic Shade"
+sheet = "shade"
+desc = "A shape the enclosure projects. Its touch corrupts; discernment thins it."
+hp = 30
+dmg_min = 4
+dmg_max = 9
+speed = 2.6
+attack_time = 1.1
+xp = 34
+behavior = "phase"
+damage_type = "shadow"
+resist = {"physical": 0.4, "shadow": 1.0, "sacred": -0.75}

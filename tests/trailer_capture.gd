@@ -1,0 +1,178 @@
+extends Node
+## Plays staged scenes with a simple bot while Godot's movie writer records them:
+##   godot --path . --write-movie <out>.png --fixed-fps 30 res://tests/trailer_capture.tscn
+## Prints "CLIP <name> <first frame> <last frame>" for tools/trailer.py to cut.
+
+var main: Node
+var _first := 0
+
+const KIT: Dictionary = {
+	"knight": ["plate", "great_helm", "war_sword", "kite_shield"],
+	"hierophant": ["osirian_vestment", "hood", "ankh_staff"],
+	"seer": ["linen_robe", "hood", "crystal_staff"],
+	"ranger": ["leather", "hood", "war_bow"],
+	"necromancer": ["choir_robe", "hood", "aeon_staff"],
+	"ascetic": ["linen_robe"],
+}
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	SaveManager.dir = "user://trailer_saves"
+	Settings.integer_scaling = true
+	Settings.seen_help = true
+	Settings.music = 0.0
+	Settings.ambience = 0.5
+	Settings.effects = 0.9
+	Audio.apply_volumes()
+	seed(1995)
+	main = preload("res://scripts/core/main.gd").new()
+	add_child(main)
+
+	hero("knight", 3)
+	main.enter(Game.SANCTUARY)
+	var p: Player = main.level.player
+	p.place(Vector2(13.5, 11.5))
+	main.level._camera.reset_smoothing()
+	await frames(8)
+	begin()
+	p.move_to(Vector2(11.5, 6.5))
+	await frames(130)
+	cut("sanctuary")
+
+	hero("knight", 40)
+	main.enter(Game.SANCTUARY)
+	await frames(5)
+	main.show_screen(Screens.statue(main))
+	await frames(5)
+	begin()
+	await frames(75)
+	cut("goddess")
+	main.show_screen(Screens.dialogue(main, "moshe"))
+	await frames(5)
+	begin()
+	await frames(75)
+	cut("prophet")
+
+	await fight("cemetery", "knight", 9, 1, 150)
+	await fight("undercroft", "hierophant", 13, 2, 135)
+	await boss("abbot", "knight", 13, 3, 150)
+	await fight("forest", "ranger", 17, 4, 135)
+	await fight("castle", "ascetic", 21, 5, 120)
+	await boss("inquisitor", "seer", 26, 8, 135)
+	await fight("frozen", "seer", 30, 10, 135)
+	await boss("serpent", "knight", 36, 12, 150)
+	await fight("agartha", "necromancer", 40, 14, 135)
+	await boss("malachar", "hierophant", 45, 15, 165)
+	await fight("vaults", "ranger", 50, 16, 120)
+	await fight("machine", "knight", 58, 22, 120)
+	await boss("machine_god", "ascetic", 62, 23, 150)
+	await fight("cube", "necromancer", 70, 29, 135)
+	await boss("regent", "knight", 75, 30, 180)
+	get_tree().quit()
+
+
+func hero(class_id: String, level: int) -> void:
+	main.begin("Sefu", class_id, 0, 1, false, 0, 1995)
+	var c := Game.character
+	while c.level < level:
+		c.gain_xp(CombatMath.xp_for_level(c.level))
+	for a: String in CharacterState.ATTRIBUTES:
+		c.base[a] = maxi(c.base[a], 12 + level)
+	for id: String in KIT[class_id]:
+		var it := ItemInstance.make(id)
+		it.identified = true
+		c.equipment[it.def().slot] = it
+	for id: String in c.class_def().skills:
+		c.skill_ranks[id] = 2
+	c.attribute_points = 0
+	c.skill_points = 0
+	c.gold = level * 37 + 61
+	c.refresh()
+	c.restore()
+
+
+func fight(name: String, class_id: String, level: int, floor_index: int, length: int) -> void:
+	hero(class_id, level)
+	main.enter(floor_index)
+	var lv: Level = main.level
+	var best: Enemy = null
+	var most := -1
+	for e in lv.enemies:
+		var n := lv.enemies.filter(func(o: Enemy) -> bool: return o.wpos.distance_to(e.wpos) < 6.0).size()
+		if n > most:
+			most = n
+			best = e
+	if best != null:
+		stand_near(best.wpos, 4.0)
+	for e in lv.enemies:
+		if e.wpos.distance_to(lv.player.wpos) < 9.0:
+			e.wake()
+	await frames(10)
+	begin()
+	await play(length, false)
+	cut(name)
+
+
+func boss(name: String, class_id: String, level: int, floor_index: int, length: int) -> void:
+	hero(class_id, level)
+	main.enter(floor_index)
+	var lv: Level = main.level
+	var who: Array = lv.enemies.filter(func(e: Enemy) -> bool: return e is Boss)
+	if not who.is_empty():
+		var b: Enemy = who[0]
+		stand_near(b.wpos, 4.5)
+		b.wake()
+	await frames(30)
+	begin()
+	await play(length, true)
+	cut(name)
+
+
+## The bot: go for the nearest foe, use arts in turn, and circle a boss.
+func play(n: int, circling: bool) -> void:
+	var p: Player = main.level.player
+	var turn := 0
+	for i in n:
+		p.invulnerable = 1.0
+		p.character.spirit = p.character.stat("max_spirit")
+		var foe: Enemy = main.level.nearest_enemy(p.wpos, 11.0)
+		if foe != null:
+			if i % 24 == 6:
+				p.cooldowns.clear()
+				p.use_skill(turn % p.character.hotbar().size(), foe.wpos)
+				turn += 1
+			elif circling and i % 50 < 22:
+				if i % 50 == 0:
+					var side := (p.wpos - foe.wpos).rotated(1.1).normalized() * 3.0
+					p.target = null
+					p.move_to(foe.wpos + side)
+			elif p.busy <= 0.0:
+				p.target = foe
+		await get_tree().process_frame
+
+
+func stand_near(at: Vector2, distance: float) -> void:
+	var lv: Level = main.level
+	for d: float in [distance, distance - 1.0, distance + 1.0, 2.0, 1.4]:
+		for turn: float in [PI * 0.75, PI * 0.25, PI, PI * 0.5, 0.0, PI * 1.25, PI * 1.5, PI * 1.75]:
+			var spot := at + Vector2.from_angle(turn) * d
+			if lv.is_clear(spot, 0.3) and lv.line_clear(spot, at):
+				lv.player.place(spot)
+				lv.player.face(at - spot)
+				lv._camera.reset_smoothing()
+				lv._update_explored()
+				return
+
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
+
+
+func begin() -> void:
+	_first = Engine.get_process_frames()
+
+
+func cut(name: String) -> void:
+	print("CLIP %s %d %d" % [name, _first, Engine.get_process_frames()])

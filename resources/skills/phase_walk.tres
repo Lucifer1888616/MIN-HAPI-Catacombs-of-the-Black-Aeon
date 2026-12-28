@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/skill_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "phase_walk"
+name = "Phase Walker"
+class_id = "seer"
+kind = "passive"
+desc = "+3% movement, +10 spirit per rank."
+passive = {"move_speed": 3, "max_spirit": 10}
+requires = "fold"
+required_level = 10

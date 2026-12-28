@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "rime_axe"
+name = "Hyperborean War Axe"
+slot = "weapon"
+icon = "axe"
+layer = "weapon_axe"
+dmg_min = 13
+dmg_max = 33
+durability = 70
+req_str = 30
+attack_time = 0.76
+price = 760
+level = 11

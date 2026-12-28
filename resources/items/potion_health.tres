@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "potion_health"
+name = "Vial of Renewal"
+slot = "potion"
+icon = "potion_health"
+price = 30
+desc = "Restores health."

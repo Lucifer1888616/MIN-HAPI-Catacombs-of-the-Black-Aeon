@@ -1,0 +1,285 @@
+[
+ {
+  "id": "way",
+  "title": "The Way of the Logos",
+  "when": "always",
+  "quotes": [
+   {
+    "t": "No doctrine becomes unquestionably true merely because an authority declares it sacred.",
+    "vol": "PW3",
+    "p": 96
+   },
+   {
+    "t": "An appearance may be acknowledged without immediately accepting the interpretation imposed upon it.",
+    "vol": "PW3",
+    "p": 96
+   }
+  ],
+  "game": "What the Pilgrim is taught at the Sanctuary agrees with this, whether or not anyone here has read it."
+ },
+ {
+  "id": "monad",
+  "title": "The Monad",
+  "when": "always",
+  "quotes": [
+   {
+    "t": "The Monad is not an isolated ego floating through empty space. It is a center of experience participating in a larger reality.",
+    "vol": "MLF_I",
+    "p": 66
+   }
+  ],
+  "game": "Why no one in this game speaks of an everlasting soul."
+ },
+ {
+  "id": "logos",
+  "title": "The Logos",
+  "when": "always",
+  "quotes": [
+   {
+    "t": "The Logos is mediation and intelligibility.",
+    "vol": "MLF_I",
+    "p": 335
+   }
+  ],
+  "game": "The second word of the Framework."
+ },
+ {
+  "id": "planet",
+  "title": "The Personal Planet",
+  "when": "floor:4",
+  "quotes": [
+   {
+    "t": "The Personal Planet is therefore the world as experienced from a particular center of consciousness.",
+    "vol": "MLF_II",
+    "p": 199
+   }
+  ],
+  "game": "Corruption changes what the Pilgrim's world shows, not what others stand upon."
+ },
+ {
+  "id": "cube",
+  "title": "Khar'Zul, the Black Cube of Mars",
+  "when": "floor:2",
+  "quotes": [
+   {
+    "t": "an immense black structure, nine kilometers along each edge.",
+    "vol": "PW1",
+    "p": 221
+   },
+   {
+    "t": "The machine's apparent divinity depended partly upon the information its worshippers were prevented from examining.",
+    "vol": "PW1",
+    "p": 356
+   }
+  ],
+  "game": "The monolith under the Cathedral is a small relay of it. That relay is this game's addition."
+ },
+ {
+  "id": "faces",
+  "title": "The Six Faces",
+  "when": "floor:9",
+  "quotes": [
+   {
+    "t": "Six principal administrative domains were interpreted as eternal cosmic principles.",
+    "vol": "PW1",
+    "p": 226
+   },
+   {
+    "t": "Authority. Hierarchy. Conquest.",
+    "vol": "PW1",
+    "p": 226
+   },
+   {
+    "t": "Assimilation. Sacrifice. Perpetuity.",
+    "vol": "PW1",
+    "p": 226
+   }
+  ],
+  "game": "The Regent strikes in the names of the six."
+ },
+ {
+  "id": "samael",
+  "title": "Samael",
+  "when": "floor:9",
+  "quotes": [
+   {
+    "t": "I am that which maintains the heavens.",
+    "vol": "PW2",
+    "p": 441
+   },
+   {
+    "t": "You maintain certain heavens.",
+    "vol": "PW2",
+    "p": 441
+   },
+   {
+    "t": "Preserve central sovereignty.",
+    "vol": "PW2",
+    "p": 451
+   }
+  ],
+  "game": "In the books Samael's throne is broken. Aethyra is imagined as a place where its last command was never withdrawn."
+ },
+ {
+  "id": "regression",
+  "title": "Anātmanic Divine Regression",
+  "when": "floor:10",
+  "quotes": [
+   {
+    "t": "No examined divine intelligence has been demonstrated to possess existence entirely independent of conditions.",
+    "vol": "PW2",
+    "p": 478
+   },
+   {
+    "t": "Calling a system “ultimate” does not establish that it is independent.",
+    "vol": "ADR",
+    "p": 162
+   }
+  ],
+  "game": "The reason even the Goddess is taught as arising, not as first."
+ },
+ {
+  "id": "wardens",
+  "title": "The Wardens of the Enclosure",
+  "when": "flag:warden_any",
+  "quotes": [
+   {
+    "t": "So the Wardens were never gods.",
+    "vol": "PW1",
+    "p": 729
+   },
+   {
+    "t": "ONEIRON governed constructed experiential environments and the continuity chambers connected to them.",
+    "vol": "PW2",
+    "p": 214
+   },
+   {
+    "t": "MANDATOR coordinated the enforcement functions of the other Wardens and maintained direct communication with Samael.",
+    "vol": "PW2",
+    "p": 214
+   }
+  ],
+  "game": "Lesser instances bearing the five Terran names still keep parts of Aethyra."
+ },
+ {
+  "id": "vaults",
+  "title": "The Breeding Vaults",
+  "when": "floor:16",
+  "quotes": [
+   {
+    "t": "Would you like to choose a name?",
+    "vol": "PW1",
+    "p": 383
+   },
+   {
+    "t": "An administrative classification is not necessarily an account of what exists.",
+    "vol": "PW1",
+    "p": 383
+   }
+  ],
+  "game": "Nhar'Zetha's question, asked again by whoever finds the one still waiting."
+ },
+ {
+  "id": "freedom",
+  "title": "The Architects",
+  "when": "floor:13",
+  "quotes": [
+   {
+    "t": "Continued functioning had been substituted for freedom.",
+    "vol": "PW1",
+    "p": 736
+   }
+  ],
+  "game": "What the Silent Architect has to answer for."
+ },
+ {
+  "id": "seventh",
+  "title": "The Seventh Throne",
+  "when": "floor:28",
+  "quotes": [
+   {
+    "t": "This is where the authority of the other thrones was meant to be challenged.",
+    "vol": "PW2",
+    "p": 140
+   }
+  ],
+  "game": "The empty seat at Aethyra's heart."
+ },
+ {
+  "id": "sethrak",
+  "title": "Sethrak Vor",
+  "when": "flag:sethkhar_fate",
+  "quotes": [
+   {
+    "t": "He refused to restore his family's absolute hereditary authority, choosing instead to participate in the establishment of the Amphibinoid Commonwealth.",
+    "vol": "PW3",
+    "p": 439
+   }
+  ],
+  "game": "News that had not reached Seth-Khar's post."
+ },
+ {
+  "id": "foundation",
+  "title": "Without a Foundation",
+  "when": "floor:28",
+  "quotes": [
+   {
+    "t": "does not mean without relationships.",
+    "vol": "PW2",
+    "p": 445
+   },
+   {
+    "t": "Submission is the only rational response to the uncertainty of existence.",
+    "vol": "PW2",
+    "p": 445
+   },
+   {
+    "t": "Cooperation, investigation, and freedom are also possible responses.",
+    "vol": "PW2",
+    "p": 445
+   }
+  ],
+  "game": "The argument the Pilgrim carries to the last throne."
+ },
+ {
+  "id": "liberation",
+  "title": "After the Throne",
+  "when": "flag:regent_fate",
+  "quotes": [
+   {
+    "t": "Liberation is not achieved when the liberator acquires the authority of the former ruler.",
+    "vol": "PW2",
+    "p": 519
+   },
+   {
+    "t": "A sanctuary that survives for only a limited period may nevertheless shelter numerous individuals.",
+    "vol": "PW3",
+    "p": 121
+   },
+   {
+    "t": "escaping a particular enclosure does not establish arrival within an ultimate, independently existing reality.",
+    "vol": "PW3",
+    "p": 125
+   }
+  ],
+  "game": "Beyond the False Absolute."
+ },
+ {
+  "id": "blade",
+  "title": "The Resonance Blade",
+  "when": "flag:blade_won",
+  "quotes": [
+   {
+    "t": "The resonance blade functions both as an advanced defensive weapon and a ceremonial representation of discernment.",
+    "vol": "PW3",
+    "p": 110
+   },
+   {
+    "t": "Its possession does not automatically demonstrate spiritual advancement.",
+    "vol": "PW3",
+    "p": 110
+   }
+  ],
+  "game": "What remains to whoever has heard all seven recordings. That one should be found in Aethyra is this game's addition."
+ }
+]

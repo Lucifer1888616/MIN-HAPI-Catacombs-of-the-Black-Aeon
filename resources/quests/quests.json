@@ -1,0 +1,117 @@
+{
+  "ashes": {
+    "name": "The Abbot of Ashes",
+    "main": true,
+    "stages": [
+      "Speak with Prophet Moshe Reed in the Sanctuary.",
+      "Descend through the portal. Pass the Forgotten Cemetery and the Cathedral undercroft to reach the Royal Catacombs.",
+      "Return to Moshe Reed and tell him what became of the Abbot.",
+      "Completed."
+    ]
+  },
+  "pages": {
+    "name": "Leaves Saved from the Fire",
+    "main": false,
+    "stages": [
+      "Moshe Reed asks for the three manuscripts lost below.",
+      "Bring the three manuscripts to Moshe Reed.",
+      "Completed."
+    ]
+  },
+  "shrines": {
+    "name": "The Dimmed Shrines",
+    "main": false,
+    "stages": [
+      "Purify two corrupted shrines in the depths.",
+      "Tell Moshe Reed the shrines shine again.",
+      "Completed."
+    ]
+  },
+  "blackened": {
+    "name": "The Blackened Kingdom",
+    "main": true,
+    "stages": [
+      "King Sir Jacob has come to the Sanctuary. Speak with him.",
+      "Cross the Forest of Mourning and search the Castle of the Fallen King.",
+      "Face the knight who holds the throne hall.",
+      "Pass through the Plague Monastery to the Inquisition's chambers.",
+      "Stop the Crimson Inquisitor.",
+      "Descend into the Necropolis and find what the Inquisitor served.",
+      "Return to King Sir Jacob.",
+      "Completed."
+    ]
+  },
+  "captives": {
+    "name": "Those Held for Questioning",
+    "main": false,
+    "stages": [
+      "Free three captives of the Inquisition from their cages.",
+      "Tell King Sir Jacob the captives are free.",
+      "Completed."
+    ]
+  },
+  "frontier": {
+    "name": "The Hyperborean Frontier",
+    "main": true,
+    "stages": [
+      "King Master Sean has reached the Sanctuary. Speak with him.",
+      "Climb the Frozen Mountain Pass and search the Hyperborean Citadel.",
+      "Enter the Temple of the Emerald Sun.",
+      "Find the Pleiadian Observatory and wake its lenses.",
+      "Descend through the Caverns of Agartha.",
+      "Face Archon Malachar.",
+      "Return to King Master Sean.",
+      "Completed."
+    ]
+  },
+  "records": {
+    "name": "The Hyperborean Record",
+    "main": false,
+    "stages": [
+      "Recover three leaves of the northern record for King Master Sean.",
+      "Bring the record to King Master Sean.",
+      "Completed."
+    ]
+  },
+  "dominion": {
+    "name": "The Dominion Beneath",
+    "main": true,
+    "stages": [
+      "Moshe Reed has something to tell you in the Sanctuary.",
+      "Descend into the Reptilian Breeding Vaults.",
+      "Face what the vat-priests have made.",
+      "Breach the Amphibinoid Fortress.",
+      "Confront Commander Seth-Khar.",
+      "Cross the Martian Reliquary and face its Hierophant.",
+      "Enter the Saturnian Machine Cathedral and quiet its pylons.",
+      "Stop the Machine God.",
+      "Pass through the Mantid Research Chambers.",
+      "Reach the plans past the Architect's Guardian.",
+      "Return to Moshe Reed.",
+      "Completed."
+    ]
+  },
+  "vats": {
+    "name": "Those Held in Glass",
+    "main": false,
+    "stages": [
+      "Open four continuity vats in the vaults and the fortress.",
+      "Tell Moshe Reed the vats are open.",
+      "Completed."
+    ]
+  },
+  "aeon": {
+    "name": "The Black Aeon",
+    "main": true,
+    "stages": [
+      "Moshe Reed waits to speak of the Black Aeon.",
+      "Enter the Prison of Perception.",
+      "Find the three true threads in the Labyrinth of False Worlds.",
+      "Answer the Seven Computational Thrones.",
+      "Cross the Cathedral of the Black Cube.",
+      "Face the Regent at the Heart of the Enclosure.",
+      "Return to Moshe Reed in the Sanctuary.",
+      "Completed."
+    ]
+  }
+}

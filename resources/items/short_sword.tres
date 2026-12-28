@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "short_sword"
+name = "Pilgrim's Sword"
+slot = "weapon"
+icon = "sword"
+layer = "weapon_sword"
+dmg_min = 4
+dmg_max = 9
+durability = 40
+price = 60

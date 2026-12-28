@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/enemy_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "machine_god"
+name = "The Saturnian Machine God"
+sheet = "machine_god"
+desc = "Not a god. The part of the enclosure that believes it is one."
+frame = 128
+behavior = "boss"
+aggro = 10.0
+hp = 1100
+dmg_min = 14
+dmg_max = 23
+armor = 26
+speed = 0.9
+attack_range = 7.0
+attack_time = 1.5
+xp = 12000
+damage_type = "shadow"
+resist = {"poison": 1.0, "shadow": 0.75, "sacred": -0.25}

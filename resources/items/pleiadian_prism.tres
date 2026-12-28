@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "pleiadian_prism"
+name = "Prism of the Pleiadian Commonwealth"
+slot = "ring"
+icon = "ring"
+unique_rarity = 6
+set_id = "pleiadian"
+price = 1500
+bonuses = {"discernment": 10, "spell_power": 20, "crit": 6}

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/skill_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "sacred_barrier"
+name = "Sacred Barrier"
+class_id = "hierophant"
+kind = "ward"
+desc = "A barrier that absorbs harm."
+cost = 20
+cooldown = 12
+power = 34
+scaling = "willpower"
+color = Color(0.6, 0.85, 1.0, 1)
+required_level = 7

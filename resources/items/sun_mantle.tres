@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "sun_mantle"
+name = "Mantle of the Emerald Sun"
+slot = "body"
+icon = "robe"
+unique_rarity = 6
+set_id = ""
+layer = "body_robe_white"
+armor = 34
+durability = 90
+price = 1800
+level = 10
+bonuses = {"spell_power": 30, "max_hp": 50, "corruption_resist": 25}

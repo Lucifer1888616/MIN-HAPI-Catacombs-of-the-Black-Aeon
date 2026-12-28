@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "cradle_ring"
+name = "Ring from the Seventh Cradle"
+slot = "ring"
+icon = "ring"
+unique_rarity = 5
+set_id = ""
+price = 2200
+level = 16
+bonuses = {"max_hp": 70, "resist_poison": 30, "vitality": 8}

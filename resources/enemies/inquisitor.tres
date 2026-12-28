@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/enemy_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "inquisitor"
+name = "The Crimson Inquisitor"
+sheet = "inquisitor"
+desc = "She blindfolded herself so that no face could move her."
+frame = 128
+hp = 440
+dmg_min = 7
+dmg_max = 12
+armor = 8
+speed = 1.9
+attack_range = 6.5
+attack_time = 1.7
+aggro = 10.0
+xp = 2000
+behavior = "boss"
+damage_type = "fire"
+resist = {"fire": 0.75, "shadow": 0.5, "sacred": -0.25}

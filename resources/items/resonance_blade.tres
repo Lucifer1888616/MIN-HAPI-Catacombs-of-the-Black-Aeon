@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "resonance_blade"
+name = "Resonance Blade"
+slot = "weapon"
+icon = "sword"
+layer = "weapon_sword"
+unique_rarity = 6
+level = 99
+dmg_min = 34
+dmg_max = 56
+durability = 160
+attack_time = 0.56
+price = 4000
+bonuses = {"discernment": 15, "corruption_resist": 25, "crit": 8}
+desc = "Its possession does not make its bearer wise."

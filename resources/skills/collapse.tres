@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/skill_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "collapse"
+name = "Collapse of Seeming"
+class_id = "seer"
+kind = "nova"
+desc = "Unmake false forms around you."
+cost = 30
+cooldown = 8
+power = 36
+radius = 3.6
+scaling = "intellect"
+color = Color(0.72, 0.45, 1.0, 1)
+required_level = 8

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/enemy_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "gargoyle"
+name = "Cathedral Gargoyle"
+sheet = "gargoyle"
+desc = "Stone until approached. Blades skate from it."
+hp = 60
+dmg_min = 6
+dmg_max = 12
+armor = 14
+speed = 2.0
+attack_time = 1.25
+aggro = 3.5
+xp = 42
+behavior = "ambush"
+resist = {"physical": 0.3, "poison": 1.0}

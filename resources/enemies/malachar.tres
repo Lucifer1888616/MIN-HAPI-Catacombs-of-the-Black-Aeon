@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/enemy_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "malachar"
+name = "Archon Malachar"
+sheet = "malachar"
+desc = "High priest of the Black Cube. He has not doubted anything in a very long time."
+frame = 128
+hp = 850
+dmg_min = 10
+dmg_max = 17
+armor = 8
+speed = 2.0
+attack_range = 6.5
+attack_time = 1.6
+aggro = 10.0
+xp = 4200
+behavior = "boss"
+damage_type = "shadow"
+resist = {"shadow": 1.0, "poison": 1.0, "sacred": -0.25}

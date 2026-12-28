@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "sevenfold_crown"
+name = "Crown of the Sevenfold Goddess"
+slot = "head"
+icon = "hood"
+unique_rarity = 4
+set_id = "sevenfold"
+layer = "head_hood_green"
+armor = 6
+durability = 50
+price = 600
+bonuses = {"willpower": 5, "corruption_resist": 15}

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "star_vestment"
+name = "Vestment of the Watch"
+slot = "body"
+icon = "robe"
+layer = "body_robe_dark"
+armor = 16
+durability = 60
+price = 640
+level = 10
+bonuses = {"spell_power": 35, "max_spirit": 30}

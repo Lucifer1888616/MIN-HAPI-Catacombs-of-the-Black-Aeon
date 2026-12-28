@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "aeon_staff"
+name = "Staff of the Aeon"
+slot = "weapon"
+icon = "staff"
+layer = "weapon_staff"
+style = "staff"
+dmg_min = 20
+dmg_max = 34
+durability = 85
+req_int = 44
+attack_time = 0.62
+attack_range = 1.6
+price = 1600
+level = 18
+bonuses = {"spell_power": 80}

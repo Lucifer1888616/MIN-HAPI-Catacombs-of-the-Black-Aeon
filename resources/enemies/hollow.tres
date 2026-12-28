@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/enemy_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "hollow"
+name = "Hollow Pilgrim"
+sheet = "hollow"
+desc = "Someone who came this far and accepted the offer."
+hp = 170
+dmg_min = 24
+dmg_max = 36
+armor = 16
+speed = 3.1
+attack_time = 0.9
+aggro = 8.5
+xp = 220
+resist = {"shadow": 0.5, "sacred": -0.25}

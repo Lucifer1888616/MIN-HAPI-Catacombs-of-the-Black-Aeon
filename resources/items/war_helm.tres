@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "war_helm"
+name = "Brood Captain's Helm"
+slot = "head"
+icon = "helm"
+layer = "head_greathelm"
+armor = 22
+durability = 90
+req_str = 36
+price = 900
+level = 17

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/enemy_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "frost_revenant"
+name = "Frost Revenant"
+sheet = "frost_revenant"
+desc = "A garrison that froze at its posts and was not told it might leave."
+hp = 80
+dmg_min = 11
+dmg_max = 18
+armor = 10
+speed = 2.1
+attack_time = 1.1
+xp = 56
+damage_type = "frost"
+resist = {"frost": 1.0, "poison": 1.0, "fire": -0.5, "sacred": -0.25}

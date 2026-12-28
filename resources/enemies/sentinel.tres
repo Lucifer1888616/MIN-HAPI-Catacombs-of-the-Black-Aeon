@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/enemy_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "sentinel"
+name = "Pleiadian Sentinel"
+sheet = "sentinel"
+desc = "A guardian of the Commonwealth, still obeying a charter nobody remembers."
+hp = 105
+dmg_min = 13
+dmg_max = 21
+armor = 24
+speed = 2.0
+attack_time = 1.2
+aggro = 4.0
+xp = 72
+behavior = "ambush"
+resist = {"poison": 1.0, "shadow": 0.5, "frost": 0.5}

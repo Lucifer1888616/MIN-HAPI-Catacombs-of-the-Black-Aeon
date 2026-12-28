@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ClassDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/class_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "seer"
+name = "Gnostic Seer"
+desc = "Scholar of the hidden. Unmasks illusion and bends distance."
+attributes = {"strength": 12, "dexterity": 18, "vitality": 18, "intellect": 28, "willpower": 18, "discernment": 24}
+growth = {"intellect": 2, "discernment": 2, "willpower": 1}
+start_items = PackedStringArray("staff", "seer_robe")
+skills = PackedStringArray("mind_spike", "unveil", "fold", "collapse", "lucidity", "third_eye", "deep_mind", "phase_walk")
+body_layer = "robe_dark"
+head_layer = "hood_dark"
