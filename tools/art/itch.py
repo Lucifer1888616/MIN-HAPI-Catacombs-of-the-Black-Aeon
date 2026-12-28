@@ -1,4 +1,4 @@
-"""itch.io images, each under its 3 MB limit:  python3 tools/art/itch.py [capture folder] [capture log]
+"""itch.io images, each under 3 MB and no larger than 3840x2160:  python3 tools/art/itch.py [capture folder] [capture log]
 The GIFs need a movie-writer capture (see tests/trailer_capture.gd)."""
 import shutil, subprocess, sys, tempfile
 from pathlib import Path
@@ -9,12 +9,14 @@ from box import metal, font, place_text, SILVER_STOPS, stone, rays, glow, vignet
 import goddess  # noqa: E402
 
 LIMIT = 3_000_000
+MAX_SIZE = (3840, 2160)
 BOX, OUT = ROOT / "media/box", ROOT / "media/itch"
 
 
 def save(img, path):
     """The best JPEG that fits, at the largest size that allows good quality."""
     img = img.convert("RGB")
+    img.thumbnail(MAX_SIZE, Image.LANCZOS)  # itch also refuses pictures larger than this
     while True:
         for q in (94, 90, 86, 82):
             img.save(path, quality=q, optimize=True)
