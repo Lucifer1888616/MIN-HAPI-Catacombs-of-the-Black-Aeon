@@ -30,11 +30,11 @@ def frames():
             col += 1
 
 
-def sheet(draw, hunch=0.0, holdout_fn=None, scale=1.0, fw=FW, fh=FH, ax=AX, ay=AY):
+def sheet(draw, hunch=0.0, holdout_fn=None, scale=1.0, fw=FW, fh=FH, ax=AX, ay=AY, style="swing"):
     out = Image.new("RGBA", (fw * m.FRAMES, fh * 8))
     for d in range(8):
         for col, anim, i in frames():
-            j = m.pose(anim, i, hunch)
+            j = m.pose(anim, i, hunch, style)
             c = Canvas(fw, fh, ax, ay, scale, d)
             draw(c, j)
             hold = None
@@ -62,9 +62,9 @@ def actors():
 
     save(sheet(m.skeleton), "enemies", "skeleton.png")
     save(sheet(m.monk), "enemies", "monk.png")
-    save(sheet(m.ghoul, hunch=0.8), "enemies", "ghoul.png")
-    save(sheet(m.gargoyle, hunch=0.35), "enemies", "gargoyle.png")
-    save(sheet(m.shade), "enemies", "shade.png")
+    save(sheet(m.ghoul, hunch=0.8, style="claw"), "enemies", "ghoul.png")
+    save(sheet(m.gargoyle, hunch=0.35, style="claw"), "enemies", "gargoyle.png")
+    save(sheet(m.shade, style="claw"), "enemies", "shade.png")
     save(sheet(m.reptilian, hunch=0.3), "enemies", "amphibinoid.png")
     save(sheet(m.abbot, scale=1.6, fw=128, fh=128, ax=64, ay=108), "enemies", "abbot.png")
     save(sheet(m.prophet), "characters", "npc_prophet.png")

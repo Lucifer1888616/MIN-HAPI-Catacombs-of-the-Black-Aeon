@@ -16,13 +16,13 @@ from raster import Canvas, ramp
 
 
 def actors():
-    g.save(g.sheet(a4.hatchling, hunch=0.5, scale=0.85), "enemies", "hatchling.png")
+    g.save(g.sheet(a4.hatchling, hunch=0.5, scale=0.85, style="claw"), "enemies", "hatchling.png")
     g.save(g.sheet(a4.brood_guard, hunch=0.2), "enemies", "brood_guard.png")
     g.save(g.sheet(a4.martian_priest), "enemies", "martian_priest.png")
     g.save(g.sheet(a4.automaton), "enemies", "automaton.png")
     g.save(g3.beast_sheet(a4.gear_drone), "enemies", "gear_drone.png")
     big = dict(fw=128, fh=128, ax=64, ay=108)
-    g.save(g.sheet(a4.abomination, scale=1.4, hunch=0.2, **big), "enemies", "abomination.png")
+    g.save(g.sheet(a4.abomination, scale=1.4, hunch=0.2, **big, style="claw"), "enemies", "abomination.png")
     g.save(g.sheet(a4.seth_khar, scale=1.5, hunch=0.15, **big), "enemies", "sethkhar.png")
     g.save(g.sheet(a4.hierophant_mars, scale=1.5, **big), "enemies", "hierophant.png")
     g.save(g3.beast_sheet(a4.machine_god, scale=1.25, **big), "enemies", "machine_god.png")

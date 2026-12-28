@@ -48,11 +48,13 @@ def watcher(c, anim, i):
     t = i / 8.0 * 2 * math.pi
     z, lunge, lid = 27 + math.sin(t if anim == "walk" else i * 1.4) * 2, 0.0, 0.0
     if anim == "attack":
-        lunge = [-2, -3, 3, 7, 4, 1][i]
+        lunge = m.atk([-3, -5, 4, 10, 5, 1])[i]
     elif anim == "cast":
-        lid = [1, 2, 3, 1][i]
+        lid = m.cst([1, 2.5, 4, 1])[i]
+    elif anim == "hit":
+        lunge = [-5, -3, -1][i]
     elif anim == "death":
-        z = max(7, 27 * (1 - (i + 1) / 6.0))
+        z = max(7, 27 * (1 - (i + 1) / 8.0))
     at = v(0, lunge, z)
     c.sphere(at, 9, PALE)
     c.sphere(at + v(0, 7, 0), 4.2 + lid * 0.4, PINK)
@@ -68,11 +70,13 @@ def regent(c, anim, i):
     t = i / 8.0 * 2 * math.pi
     lift, lunge, spread, fall = math.sin(t if anim in ("walk", "idle") else i) * 1.5, 0.0, 0.0, 0.0
     if anim == "attack":
-        lunge, spread = [-2, -3, 2, 7, 4, 1][i], [2, 4, 8, 10, 6, 2][i]
+        lunge, spread = m.atk([-3, -4, 3, 10, 5, 1])[i], m.atk([2, 6, 10, 13, 6, 2])[i]
     elif anim == "cast":
-        spread = [4, 9, 12, 6][i]
+        spread = m.cst([4, 11, 15, 6])[i]
+    elif anim == "hit":
+        lunge = [-5, -3, -1][i]
     elif anim == "death":
-        fall = (i + 1) / 6.0
+        fall = (i + 1) / 8.0
         lift -= 26 * fall
     z = 34 + lift
 

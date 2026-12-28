@@ -137,6 +137,10 @@ func hurt(raw: float, type: String, from: Vector2, crit: bool = false) -> void:
 		return
 	hp -= dmg
 	flash()
+	if def.behavior != "boss":
+		shove(wpos - from, 8.0 if crit else 5.0)
+	else:
+		shove(wpos - from, 2.0)
 	Audio.play("hit", 0.15)
 	level.floating(position, str(dmg) + ("!" if crit else ""), Color(1.0, 0.9, 0.4) if crit else Color(0.95, 0.95, 0.95))
 	level.burst(wpos, Color(0.55, 0.05, 0.08) if def.sheet != "shade" else Color(0.4, 0.2, 0.7), 4)
@@ -218,6 +222,8 @@ func _chase(delta: float, p: Player, d: float) -> void:
 		state = State.WINDUP
 		_timer = def.attack_time * 0.45
 		rig.play("cast" if ranged else "attack", def.attack_time * 0.9, true)
+		if ranged:
+			level.gather(wpos, Color(1.0, 0.45, 0.15))
 		return
 	_repath -= delta
 	if sees and d < 3.0:
@@ -248,7 +254,11 @@ func _strike(p: Player) -> void:
 	if def.behavior == "ranged":
 		level.projectile(wpos, (p.wpos - wpos).normalized(), 6.0, raw, def.damage_type, true, Color(1.0, 0.45, 0.15), false, mlevel)
 		Audio.play("spell", 0.2)
-	elif wpos.distance_to(p.wpos) <= def.attack_range + 0.35:
+		return
+	var toward := (p.wpos - wpos).normalized()
+	shove(toward, 7.0)
+	level.slash(wpos, toward, def.attack_range, 0.9, Color(1.0, 0.55, 0.4))
+	if wpos.distance_to(p.wpos) <= def.attack_range + 0.35:
 		p.hurt(raw, def.damage_type, wpos, mlevel)
 	else:
 		Audio.play("swing")

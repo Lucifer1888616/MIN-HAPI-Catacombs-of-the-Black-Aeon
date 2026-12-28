@@ -59,12 +59,12 @@ def wolf(c, anim, i):
     elif anim == "idle":
         bob = [0, 0.3, 0.5, 0.3][i]
     elif anim == "attack":
-        leap = [-3, -5, 2, 9, 7, 2][i]
-        jaw = [0, 1, 3, 3, 0, 0][i]
+        leap = m.atk([-3, -6, 3, 12, 8, 2])[i]
+        jaw = m.atk([0, 1, 4, 4, 0, 0])[i]
     elif anim == "hit":
-        leap = -4
+        leap = [-6, -4, -1.5][i]
     elif anim == "death":
-        fall = (i + 1) / 6.0
+        fall = (i + 1) / 8.0
 
     def p(x, y, z):
         return v(x + fall * z * 0.5, y + leap, max(1.5, z * (1 - fall * 0.75) + bob))

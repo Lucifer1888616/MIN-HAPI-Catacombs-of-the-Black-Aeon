@@ -30,7 +30,7 @@ EYE = ramp((255, 214, 90), 0.15)
 REDEYE = ramp((255, 72, 40), 0.15)
 EMBER = ramp((240, 120, 40), 0.3)
 
-ANIMS = [("idle", 4), ("walk", 8), ("attack", 6), ("cast", 4), ("hit", 1), ("death", 6)]
+ANIMS = [("idle", 4), ("walk", 8), ("attack", 8), ("cast", 6), ("hit", 3), ("death", 8), ("block", 1)]
 FRAMES = sum(n for _, n in ANIMS)
 
 
@@ -38,7 +38,52 @@ def v(*a):
     return np.array(a, float)
 
 
-def pose(anim, i, hunch=0.0):
+def atk(k):
+    """Spreads six attack keys over the eight frames; the blow (k[3]) falls on frame 4."""
+    return [k[0] * 0.6, k[0], k[1], k[2], k[3], (k[3] + k[4]) / 2, k[4], k[5]]
+
+
+def cst(k):
+    """Spreads four casting keys over six frames; the release (k[2]) falls on frame 3."""
+    return [k[0], (k[0] + k[1]) / 2, k[1], k[2], (k[2] + k[3]) / 2, k[3]]
+
+
+# One row per attack frame: right hand, weapon direction, left hand, lean, twist of the
+# shoulders (negative draws the right side back), leading foot, trailing foot, crouch.
+# The blow lands on frame 4: gather, draw back, hold, swing, IMPACT, follow, sink, recover.
+SWING = [
+    ((11, -1, 29), (0.3, -0.1, 0.95), (-9, 3, 24), -0.5, -0.20, 1.0, -1.0, 0.5),
+    ((11, -7, 39), (0.3, -0.7, 0.65), (-8, 6, 28), -2.0, -0.55, 0.0, -2.0, 1.0),
+    ((9, -9, 46), (0.2, -0.95, 0.25), (-7, 8, 31), -3.0, -0.75, -1.0, -3.0, 0.5),
+    ((11, 6, 44), (0.2, 0.5, 0.85), (-9, 5, 29), 0.5, -0.10, 4.0, -4.0, 0.5),
+    ((2, 16, 27), (-0.45, 0.88, -0.15), (-12, -3, 27), 6.0, 0.55, 9.0, -5.0, 3.5),
+    ((-8, 12, 19), (-0.75, 0.45, -0.5), (-11, -6, 26), 6.5, 0.75, 9.0, -5.0, 4.0),
+    ((-9, 7, 17), (-0.5, 0.4, -0.75), (-10, -3, 23), 4.0, 0.50, 7.0, -4.0, 2.5),
+    ((4, 5, 20), (0.0, 0.7, 0.5), (-9, 2, 21), 1.5, 0.15, 3.0, -2.0, 1.0),
+]
+# Claws and fists: both arms go up and back, then rake down together.
+CLAW = [
+    ((10, 3, 30), (0.0, 0.7, 0.5), (-10, 3, 30), -0.5, 0.00, 1.0, -1.0, 0.5),
+    ((13, -2, 40), (0.0, 0.3, 0.9), (-13, -2, 40), -2.5, -0.15, 0.0, -2.0, 1.0),
+    ((13, -4, 48), (0.0, 0.0, 1.0), (-13, -4, 48), -4.0, -0.20, -1.0, -3.0, 0.0),
+    ((12, 7, 46), (0.0, 0.6, 0.7), (-12, 7, 46), 0.5, 0.00, 4.0, -4.0, 0.0),
+    ((5, 16, 29), (0.0, 1.0, -0.2), (-5, 16, 29), 7.0, 0.10, 9.0, -4.0, 4.0),
+    ((-2, 14, 18), (0.0, 0.8, -0.6), (2, 14, 18), 8.0, 0.10, 9.0, -4.0, 5.0),
+    ((2, 9, 19), (0.0, 0.8, -0.3), (-4, 9, 19), 4.5, 0.05, 6.0, -3.0, 3.0),
+    ((8, 4, 21), (0.0, 0.7, 0.5), (-8, 3, 21), 1.5, 0.00, 3.0, -2.0, 1.0),
+]
+# Right hand, left hand, weapon direction, lean, crouch: gather, draw in, raise, RELEASE, follow, settle.
+CAST = [
+    ((8, 4, 24), (-8, 4, 24), (0.05, 0.3, 0.95), -0.5, 1.0),
+    ((5, 3, 27), (-5, 3, 27), (0.0, 0.1, 1.0), -2.0, 3.0),
+    ((9, 3, 36), (-9, 3, 36), (0.0, -0.1, 1.0), -2.5, 1.5),
+    ((6, 16, 36), (-6, 16, 36), (0.05, 0.75, 0.65), 5.0, 1.5),
+    ((12, 12, 33), (-12, 12, 33), (0.2, 0.6, 0.75), 3.0, 1.0),
+    ((9, 5, 26), (-9, 4, 25), (0.1, 0.55, 0.83), 1.0, 0.5),
+]
+
+
+def pose(anim, i, hunch=0.0, style="swing"):
     """Joint positions for one frame."""
     bob = sway = lean = 0.0
     lf = rf = 0.0          # foot forward offsets
@@ -46,7 +91,7 @@ def pose(anim, i, hunch=0.0):
     rh = v(9.0, 1.5, 20)   # hands
     lh = v(-9.0, 1.5, 20)
     wdir = v(0.1, 0.55, 0.83)  # weapon direction from right hand
-    fall = 0.0
+    fall = twist = crouch = 0.0
     if anim == "idle":
         bob = [0, 0.4, 0.7, 0.4][i]
         rh = v(9.0, 2.5, 21 + bob * 0.5)
@@ -55,34 +100,35 @@ def pose(anim, i, hunch=0.0):
         lf, rf = 7 * math.sin(t), -7 * math.sin(t)
         lz, rz = max(0, 3.2 * math.cos(t)), max(0, -3.2 * math.cos(t))
         bob = abs(math.cos(t)) * 1.3
+        twist = 0.12 * math.sin(t)
         rh = v(9.0, 2 + 4 * math.sin(t), 21)
         lh = v(-9.0, 1 - 5 * math.sin(t), 21)
     elif anim == "attack":
-        keys = [
-            (v(11, -3, 36), v(0.3, -0.5, 0.8), -1.5),
-            (v(11, -7, 41), v(0.3, -0.9, 0.35), -2.5),
-            (v(8, 5, 42), v(0.1, 0.1, 1.0), 0.0),
-            (v(3, 13, 30), v(-0.25, 0.97, 0.05), 4.0),
-            (v(-3, 11, 21), v(-0.6, 0.65, -0.45), 4.0),
-            (v(5, 5, 21), v(0.0, 0.7, 0.5), 1.5),
-        ]
-        rh, wdir, lean = keys[i]
-        lf, rf = 5.0, -4.0
-        lh = v(-10, 3, 26)
+        r, w, l, lean, twist, lf, rf, crouch = (CLAW if style == "claw" else SWING)[i]
+        rh, wdir, lh = v(*r), v(*w), v(*l)
     elif anim == "cast":
-        k = [0.35, 0.75, 1.0, 0.7][i]
-        rh = v(8, 4 + 8 * k, 22 + 14 * k)
-        lh = v(-8, 4 + 8 * k, 22 + 12 * k)
-        wdir = v(0.05, 0.2, 1.0)
-        lean = 1.5 * k
+        r, l, w, lean, crouch = CAST[i]
+        rh, lh, wdir = v(*r), v(*l), v(*w)
+        lf, rf = 2.5, -2.5
     elif anim == "hit":
-        lean = -4.0
-        rh = v(12, -1, 26)
-        lh = v(-12, -1, 27)
+        k = [1.0, 0.65, 0.25][i]
+        lean, twist, crouch = -6.0 * k, -0.35 * k, 2.0 * k
+        rf = -3.0 * k
+        rh = v(9 + 4 * k, 2 - 4 * k, 21 + 7 * k)
+        lh = v(-9 - 4 * k, 2 - 3 * k, 21 + 8 * k)
+    elif anim == "block":
+        lean, twist, crouch = 1.0, -0.25, 3.0
+        lf, rf = 5.0, -4.0
+        lh = v(-2.5, 11, 32)
+        rh = v(9, 4, 30)
+        wdir = v(-0.65, 0.3, 0.72)
     elif anim == "death":
-        fall = (i + 1) / 6.0
-        rh = v(12, 2, 22 + 8 * math.sin(fall * math.pi))
-        lh = v(-12, 0, 22 + 6 * math.sin(fall * math.pi))
+        # Two frames of the knees giving way, then the fall gathers speed.
+        crouch = [3.0, 7.0, 7.0, 5.0, 3.0, 1.0, 0.0, 0.0][i]
+        lean = [-3.0, 2.0, 0.0, -1.0, 0.0, 0.0, 0.0, 0.0][i]
+        fall = [0.0, 0.04, 0.2, 0.4, 0.66, 0.9, 1.0, 1.0][i]
+        rh = v(9 + 3 * min(1, i / 2), 3, [26, 25, 27, 29, 28, 24, 22, 21][i])
+        lh = v(-9 - 3 * min(1, i / 2), 1, [27, 24, 26, 28, 27, 23, 22, 21][i])
 
     lean += hunch * 7
     j = {
@@ -100,8 +146,22 @@ def pose(anim, i, hunch=0.0):
     j["lelb"] = (j["lsh"] + j["lhand"]) / 2 + v(-2.0, -2.6, -0.5)
     j["relb"] = (j["rsh"] + j["rhand"]) / 2 + v(2.0, -2.6, -0.5)
     wdir = wdir / np.linalg.norm(wdir)
+    if twist:
+        ca, sa = math.cos(twist), math.sin(twist)
+
+        def turn(p):
+            return v(p[0] * ca - p[1] * sa, p[0] * sa + p[1] * ca, p[2])
+        for k in ("chest", "neck", "head", "lsh", "rsh", "lelb", "relb"):
+            j[k] = turn(j[k])
+        if anim == "walk":
+            wdir = turn(wdir)
+    if crouch:
+        for k in ("pelvis", "chest", "neck", "head", "lhip", "rhip", "lsh", "rsh", "lelb", "relb", "lhand", "rhand"):
+            j[k] = j[k] - v(0, 0, crouch * (0.6 if k in ("lhand", "rhand") else 1.0))
+        for k in ("lknee", "rknee"):
+            j[k] = j[k] + v(0, crouch * 0.8, -crouch * 0.35)
     if fall > 0:
-        ang = min(1.0, fall * 1.15) * math.pi / 2
+        ang = min(1.0, fall) * math.pi / 2
         ca, sa = math.cos(ang), math.sin(ang)
 
         def tip(p):  # topple backwards around the feet
@@ -262,12 +322,15 @@ def weapon(c, j, kind):
         up, fwd = v(0, 0, 1), v(0, 1, 0)
         drawing = j.get("anim") == "cast"
         # Loosing: held out at the centre, string drawn back, arrow nocked, then gone.
-        base = (j["lhand"] + j["rhand"]) / 2 + fwd * 4 if drawing else j["rhand"]
+        base = j["rhand"]
+        if drawing:
+            mid = (j["lhand"] + j["rhand"]) / 2
+            base = v(mid[0], mid[1], j["chest"][2] - 3) + fwd * 4
         pts = [base + up * (16 * t) + fwd * (5 * math.cos(t * math.pi / 2) - 2) for t in np.linspace(-1, 1, 11)]
         for a, b in zip(pts, pts[1:]):
             c.capsule(a, b, 1.1, 1.1, WOOD)
         if drawing:
-            pull = [3.0, 9.0, 12.0, 0.0][j["frame"]]
+            pull = [3.0, 8.0, 12.0, 0.0, 0.0, 0.0][j["frame"]]
             nock = base - fwd * (2 + pull)
             c.capsule(pts[0], nock, 0.35, 0.35, BONE)
             c.capsule(nock, pts[-1], 0.35, 0.35, BONE)

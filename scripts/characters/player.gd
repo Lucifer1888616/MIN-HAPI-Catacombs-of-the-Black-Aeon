@@ -24,6 +24,7 @@ var _impact := -1.0
 var _impact_fn := Callable()
 var _dodge_dir := Vector2.ZERO
 var _dodge_time := 0.0
+var _ghost_timer := 0.0
 var _step := 0.0
 var _hold_move := false
 var _potion_cd := 0.0
@@ -156,6 +157,7 @@ func dodge() -> void:
 	_dodge_dir = input if input != Vector2.ZERO else facing
 	character.stamina -= 30.0
 	_dodge_time = 0.25
+	_ghost_timer = 0.0
 	invulnerable = 0.35
 	busy = 0.0
 	_impact = -1.0
@@ -170,11 +172,11 @@ func melee_toward(at: Vector2) -> void:
 	face(at - wpos)
 	var dur := character.stat("attack_time")
 	attack_cd = dur
-	busy = dur * 0.85
+	busy = dur * 0.9
 	var ranged := character.stat("ranged") > 0.0
 	rig.play("cast" if ranged else "attack", dur, true)
 	Audio.play("arrow" if ranged else "swing")
-	_impact = dur * 0.45
+	_impact = dur * SpriteRig.IMPACT
 	var dir := facing
 	_impact_fn = func() -> void:
 		var roll := _weapon_roll()
@@ -182,9 +184,13 @@ func melee_toward(at: Vector2) -> void:
 			level.projectile(wpos, dir, 11.0, roll.damage, "physical", false, Color(0.85, 0.8, 0.65), roll.crit)
 			_wear("weapon")
 			return
+		shove(dir, 5.0)
+		level.slash(wpos, dir, character.stat("attack_range"), 1.1, Color(0.9, 0.95, 1.0))
 		var hit := level.enemies_in_arc(wpos, dir, character.stat("attack_range"), 0.35)
 		if hit.is_empty():
 			return
+		rig.hold(0.07 if roll.crit else 0.045)
+		level.spark(hit[0].wpos, roll.crit)
 		hit[0].hurt(roll.damage, "physical", wpos, roll.crit)
 		_wear("weapon")
 
@@ -225,8 +231,8 @@ func use_skill(index: int, at: Vector2) -> void:
 ## Animation plus a delayed effect, used by skills.
 func act(anim: String, duration: float, effect: Callable) -> void:
 	rig.play(anim, duration, true)
-	busy = duration * 0.85
-	_impact = duration * 0.45
+	busy = duration * 0.9
+	_impact = duration * SpriteRig.IMPACT
 	_impact_fn = effect
 
 
@@ -242,6 +248,8 @@ func hurt(raw: float, type: String, from: Vector2, attacker_level: int) -> void:
 			Audio.play("block")
 			_wear("offhand")
 			level.floating(position, "block", Color(0.8, 0.85, 1.0))
+			level.spark(wpos + facing * 0.5, false)
+			shove(wpos - from, 3.0)
 	var dmg := CombatMath.final_damage(incoming, type, character.stat("armor"), character.stat("resist_" + type) / 100.0, attacker_level)
 	if barrier > 0.0:
 		var soaked := minf(barrier, dmg)
@@ -259,6 +267,7 @@ func hurt(raw: float, type: String, from: Vector2, attacker_level: int) -> void:
 	if dmg <= 0:
 		return
 	character.hp -= dmg
+	shove(wpos - from, 4.0)
 	_wear("body" if randf() < 0.7 else "head")
 	flash()
 	level.floating(position, str(dmg), Color(1.0, 0.4, 0.35))
@@ -304,6 +313,10 @@ func _process(delta: float) -> void:
 		_dodge_time -= delta
 		walk(_dodge_dir * 9.0 * delta)
 		rig.play("walk")
+		_ghost_timer -= delta
+		if _ghost_timer <= 0.0:
+			_ghost_timer = 0.06
+			level.afterimage(self)
 		return
 	blocking = Input.is_action_pressed("block")
 	if busy > 0.0:
@@ -311,7 +324,7 @@ func _process(delta: float) -> void:
 		return
 	if blocking:
 		face(level.mouse_world() - wpos)
-		rig.play("hit", 0.0)
+		rig.play("block")
 		return
 	var moved := _move(delta)
 	if moved > 0.001:

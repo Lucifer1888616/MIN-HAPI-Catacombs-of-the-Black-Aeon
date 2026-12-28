@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.2 — fighting animations
+
+- Fixed: blows did damage while the weapon was still raised, and bows loosed their arrow mid-draw.
+  Damage and arrows now leave on the frame where they are seen to.
+- Longer, fuller animations: swings wind up, step in and follow through; clawed creatures rake with
+  both arms; casting gathers and releases; deaths buckle before falling; a real guard pose.
+- Weapon trails, hit sparks, a brief freeze on contact, recoil when struck, and after-images on a dodge.
+
 ## 0.9.1 — faults found by reading the code
 
 - Fixed: quest rewards of emerald shards were destroyed if the pack was full.

@@ -9,6 +9,8 @@ var dead := false
 var rig := SpriteRig.new()
 var facing := Vector2(1, 1)
 var _flash := 0.0
+## A passing shove of the drawn figure only; where it stands is unchanged.
+var _shove := Vector2.ZERO
 var _shadow := Sprite2D.new()
 
 
@@ -44,12 +46,19 @@ func walk(motion: Vector2) -> float:
 	return before.distance_to(wpos)
 
 
+## Knocks the figure back from (or throws it toward) a direction on the grid.
+func shove(dir: Vector2, pixels: float) -> void:
+	_shove = Iso.to_screen(dir).normalized() * pixels
+
+
 func flash() -> void:
 	_flash = 0.12
 
 
 func tick_visual(delta: float) -> void:
 	rig.advance(delta)
+	_shove = _shove.lerp(Vector2.ZERO, minf(1.0, delta * 14.0))
+	rig.position = _shove.round()
 	if _flash > 0.0:
 		_flash -= delta
 		rig.modulate = Color(2.2, 1.3, 1.3) if _flash > 0.0 else base_modulate()

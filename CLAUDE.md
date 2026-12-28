@@ -25,8 +25,9 @@ then look at them; layout and font defects do not show up headless.
 - Loot rolls are unseeded: bot campaign results vary run to run. Judge balance over many runs.
 - Bosses extend `Boss`; their death choices are rows in `resources/quests/bosses.json`.
 - Data is in `resources/` (`.tres`, written by `tools/gen_data.py`: edit the script or stop using it).
-- Sprite sheets: 8 rows of directions (row 0 = screen east, clockwise), 29 columns: idle 4, walk 8,
-  attack 6, cast 4, hit 1, death 6. `tools/models.py` and `SpriteRig.ANIMS` must agree.
+- Sprite sheets: 8 rows of directions (row 0 = screen east, clockwise), 38 columns: idle 4, walk 8,
+  attack 8, cast 6, hit 3, death 8, block 1. `tools/models.py` and `SpriteRig.ANIMS` must agree.
+  Blows land at `SpriteRig.IMPACT` (attack frame 4, cast frame 3); keep drawings and code together.
 
 ## Canon rules
 Min-Hapi has exactly seven arms (three pairs, one central); she is from the brief and is not in the books.

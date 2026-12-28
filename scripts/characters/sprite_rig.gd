@@ -1,15 +1,19 @@
 class_name SpriteRig
 extends Node2D
-## Layered 8-direction animation. Every sheet shares the same 29-column layout.
+## Layered 8-direction animation. Every sheet shares the same 38-column layout.
 
-const COLS := 29
-const ANIMS: Dictionary = {"idle": [0, 4, 3.0, true], "walk": [4, 8, 11.0, true], "attack": [12, 6, 10.0, false],
-		"cast": [18, 4, 8.0, false], "hit": [22, 1, 5.0, false], "death": [23, 6, 8.0, false]}
+const COLS := 38
+## How far through a swing or a cast the blow lands. The drawn frames agree:
+## attack frame 4 of 8 and cast frame 3 of 6 are the moment of contact and release.
+const IMPACT := 0.55
+const ANIMS: Dictionary = {"idle": [0, 4, 3.0, true], "walk": [4, 8, 11.0, true], "attack": [12, 8, 14.0, false],
+		"cast": [20, 6, 11.0, false], "hit": [26, 3, 16.0, false], "death": [29, 8, 11.0, false], "block": [37, 1, 1.0, false]}
 
 var anim := "idle"
 var direction := 2
 var _time := 0.0
 var _length := 0.0
+var _hold := 0.0
 var _layers: Array[Sprite2D] = []
 
 
@@ -35,11 +39,28 @@ func play(name: String, duration: float = 0.0, restart: bool = false) -> void:
 		return
 	anim = name
 	_time = 0.0
+	_hold = 0.0
 	_length = duration
 	_apply()
 
 
+## Freezes the current frame for a moment, so that a blow is felt to connect.
+func hold(seconds: float) -> void:
+	_hold = seconds
+
+
+## The sprites as they look now, for after-images.
+func snapshot() -> Array[Sprite2D]:
+	var out: Array[Sprite2D] = []
+	for s in _layers:
+		out.append(s.duplicate())
+	return out
+
+
 func advance(delta: float) -> void:
+	if _hold > 0.0:
+		_hold -= delta
+		return
 	_time += delta
 	_apply()
 

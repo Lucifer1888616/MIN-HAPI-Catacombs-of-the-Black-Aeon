@@ -12,9 +12,13 @@ static func cast(p: Player, sk: SkillDef, rank: int, at: Vector2) -> void:
 		"strike":
 			Audio.play("swing")
 			p.act("attack", c.stat("attack_time"), func() -> void:
+				p.shove(dir, 7.0)
+				lv.slash(p.wpos, dir, c.stat("attack_range") + 0.2, 1.3, sk.color)
 				var hit := lv.enemies_in_arc(p.wpos, dir, c.stat("attack_range") + 0.2, 0.2)
 				if not hit.is_empty():
 					var roll := p._weapon_roll(sk.power * rank_mult)
+					p.rig.hold(0.08)
+					lv.spark(hit[0].wpos, true)
 					hit[0].hurt(roll.damage, "sacred", p.wpos, roll.crit)
 					hit[0].stun(0.9)
 					lv.burst(hit[0].wpos, sk.color, 10))
@@ -22,10 +26,12 @@ static func cast(p: Player, sk: SkillDef, rank: int, at: Vector2) -> void:
 			Audio.play("swing")
 			p.act("attack", c.stat("attack_time"), func() -> void:
 				lv.ring(p.wpos, sk.radius, sk.color)
+				lv.slash(p.wpos, dir, sk.radius, 2.0, sk.color)
 				for e in lv.enemies_in_arc(p.wpos, dir, sk.radius, -0.35):
 					var roll := p._weapon_roll(sk.power * rank_mult)
 					e.hurt(roll.damage, "physical", p.wpos, roll.crit))
 		"bolt":
+			lv.gather(p.wpos, sk.color)
 			Audio.play("spell")
 			p.act("cast", 0.4, func() -> void:
 				lv.projectile(p.wpos, dir, 10.0, magic, "sacred", false, sk.color))
@@ -38,6 +44,7 @@ static func cast(p: Player, sk: SkillDef, rank: int, at: Vector2) -> void:
 					var roll := p._weapon_roll(sk.power * (1.0 + (rank - 1) * 0.1))
 					lv.projectile(p.wpos, dir.rotated(a), 11.0, roll.damage, "physical", false, sk.color, roll.crit))
 		"nova":
+			lv.gather(p.wpos, sk.color)
 			Audio.play("spell")
 			p.act("cast", 0.55, func() -> void:
 				lv.ring(p.wpos, sk.radius, sk.color)
@@ -47,12 +54,14 @@ static func cast(p: Player, sk: SkillDef, rank: int, at: Vector2) -> void:
 				if sk.id == "reaping":
 					c.hp = minf(c.stat("max_hp"), c.hp + magic * 0.6))
 		"heal":
+			lv.gather(p.wpos, sk.color)
 			Audio.play("bell", 0.0)
 			p.act("cast", 0.5, func() -> void:
 				c.hp = minf(c.stat("max_hp"), c.hp + magic)
 				p.poison_time = 0.0
 				lv.burst(p.wpos, sk.color, 18))
 		"ward":
+			lv.gather(p.wpos, sk.color)
 			Audio.play("spell")
 			p.act("cast", 0.4, func() -> void:
 				p.barrier = magic
@@ -78,10 +87,12 @@ static func cast(p: Player, sk: SkillDef, rank: int, at: Vector2) -> void:
 			p.act("attack", 0.35, func() -> void:
 				lv.snare(p.wpos, magic, sk.radius, sk.color))
 		"summon":
+			lv.gather(p.wpos, sk.color)
 			Audio.play("spell")
 			p.act("cast", 0.6, func() -> void:
 				lv.summon(p.wpos + dir, magic, 20.0 + rank * 4.0))
 		"reveal":
+			lv.gather(p.wpos, sk.color)
 			Audio.play("bell", 0.0)
 			p.act("cast", 0.4, func() -> void:
 				lv.reveal(p.wpos, sk.radius)
@@ -89,6 +100,7 @@ static func cast(p: Player, sk: SkillDef, rank: int, at: Vector2) -> void:
 					e.weaken(6.0 + rank)
 				lv.ring(p.wpos, sk.radius, sk.color))
 		"meditate":
+			lv.gather(p.wpos, sk.color)
 			Audio.play("bell", 0.0)
 			p.act("cast", 1.2, func() -> void:
 				c.spirit = minf(c.stat("max_spirit"), c.spirit + magic)

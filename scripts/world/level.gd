@@ -798,6 +798,39 @@ func ring(at: Vector2, radius: float, color: Color) -> void:
 	_sorted.add_child(e)
 
 
+## The bright path of a weapon. `spread` is the half-angle swept, in radians.
+func slash(at: Vector2, dir: Vector2, reach: float, spread: float, color: Color) -> void:
+	var e := _effect("slash", at, color, 0.16)
+	e.radius = reach
+	e.damage = spread
+	e.dir = dir
+	e.z_index = 1
+	_sorted.add_child(e)
+
+
+func spark(at: Vector2, big: bool) -> void:
+	var e := _effect("spark", at, Color(1.0, 0.85, 0.4) if big else Color(1.0, 0.97, 0.85), 0.14)
+	e.radius = 1.6 if big else 1.0
+	e.z_index = 2
+	_sorted.add_child(e)
+
+
+## Motes drawn in to a caster's hands before the release.
+func gather(at: Vector2, color: Color) -> void:
+	var e := _effect("gather", at, color, 0.25)
+	e.z_index = 1
+	_sorted.add_child(e)
+
+
+## A fading copy of a figure, left behind by a quick step.
+func afterimage(who: Actor) -> void:
+	var e := _effect("ghost", who.wpos, Color(0.55, 0.8, 1.0), 0.22)
+	for s in who.rig.snapshot():
+		e.add_child(s)
+	e.modulate = Color(e.color, 0.5)
+	_sorted.add_child(e)
+
+
 func floating(screen_pos: Vector2, text: String, color: Color) -> void:
 	var e := _effect("text", Vector2.ZERO, color, 0.8)
 	e.position = screen_pos + Vector2(randf_range(-8, 8), 0)

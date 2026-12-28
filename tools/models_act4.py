@@ -95,9 +95,11 @@ def gear_drone(c, anim, i):
     t = i / 8.0 * 2 * math.pi
     z, lunge, spin = 24 + math.sin(t if anim == "walk" else i * 1.5) * 1.5, 0.0, i * 0.35
     if anim == "attack":
-        lunge = [-2, -3, 3, 8, 4, 1][i]
+        lunge = m.atk([-3, -5, 4, 11, 5, 1])[i]
+    elif anim == "hit":
+        lunge = [-5, -3, -1][i]
     elif anim == "death":
-        z = max(6, 24 * (1 - (i + 1) / 6.0))
+        z = max(6, 24 * (1 - (i + 1) / 8.0))
     centre = v(0, lunge, z)
     gear(c, centre, 9, BRASS, spin)
     c.sphere(centre, 5.0, IRON)
@@ -172,11 +174,13 @@ def machine_god(c, anim, i):
     t = i / 8.0 * 2 * math.pi
     lift, lunge, spread, fall = math.sin(t if anim in ("walk", "idle") else i) * 1.2, 0.0, 0.0, 0.0
     if anim == "attack":
-        lunge, spread = [-2, -3, 2, 6, 4, 1][i], [2, 4, 8, 10, 6, 2][i]
+        lunge, spread = m.atk([-3, -4, 3, 9, 5, 1])[i], m.atk([2, 6, 11, 12, 6, 2])[i]
     elif anim == "cast":
-        spread = [3, 7, 10, 5][i]
+        spread = m.cst([3, 9, 13, 5])[i]
+    elif anim == "hit":
+        lunge = [-4, -2.5, -1][i]
     elif anim == "death":
-        fall = (i + 1) / 6.0
+        fall = (i + 1) / 8.0
         lift -= 22 * fall
     z = 30 + lift
     for x, h in ((-20, 22), (-13, 34), (13, 34), (20, 22)):  # organ pipes

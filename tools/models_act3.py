@@ -85,9 +85,11 @@ def parasite(c, anim, i):
     if anim == "walk":
         step = math.sin(t * 2)
     elif anim == "attack":
-        lunge = [-2, -3, 3, 8, 5, 1][i]
+        lunge = m.atk([-3, -5, 4, 11, 6, 1])[i]
+    elif anim == "hit":
+        lunge = [-5, -3, -1][i]
     elif anim == "death":
-        fall = (i + 1) / 6.0
+        fall = (i + 1) / 8.0
     up = 9 * (1 - fall * 0.7)
     for k, (ang, ph) in enumerate(((0.6, 1), (1.35, -1), (2.1, 1), (-0.6, -1), (-1.35, 1), (-2.1, -1))):
         d = v(math.sin(ang), math.cos(ang), 0)
@@ -109,11 +111,13 @@ def cube_guard(c, anim, i):
     bob = math.sin(t if anim == "walk" else i / 4 * 2 * math.pi) * 1.6
     z, size, spread, lunge = 26 + bob, 8.5, 0.0, 0.0
     if anim == "attack":
-        lunge, spread = [-2, -3, 2, 7, 4, 1][i], [1, 3, 4, 2, 1, 0][i]
+        lunge, spread = m.atk([-3, -5, 3, 11, 6, 1])[i], m.atk([2, 4, 5, 1, 1, 0])[i]
     elif anim == "cast":
-        spread = [2, 4, 6, 3][i]
+        spread = m.cst([2, 5, 9, 3])[i]
+    elif anim == "hit":
+        lunge, spread = [-5, -3, -1][i], [4, 2, 1][i]
     elif anim == "death":
-        fall = (i + 1) / 6.0
+        fall = (i + 1) / 8.0
         z, spread = max(5, 26 * (1 - fall)), fall * 10
 
     def cube(cx, cy, cz, s):
@@ -172,13 +176,13 @@ def serpent(c, anim, i):
     elif anim == "walk":
         sway = math.sin(t) * 4.0
     elif anim == "attack":
-        lunge, rear = [-3, -6, 2, 14, 10, 3][i], [2, 6, 3, -8, -6, 0][i]
+        lunge, rear = m.atk([-4, -8, 3, 18, 12, 3])[i], m.atk([3, 9, 4, -10, -7, 0])[i]
     elif anim == "cast":
-        rear = [4, 8, 10, 6][i]
+        rear = m.cst([4, 10, 13, 6])[i]
     elif anim == "hit":
-        lunge = -6
+        lunge = [-8, -5, -2][i]
     elif anim == "death":
-        fall = (i + 1) / 6.0
+        fall = (i + 1) / 8.0
     for k in range(22):  # coils
         a = k * 0.55
         r = 17 - k * 0.45
@@ -200,7 +204,7 @@ def serpent(c, anim, i):
     h = neck[-1]
     c.sphere(h, 6.0, scale_)
     c.capsule(h, h + v(0, 11, -2), 4.8, 2.4, scale_)
-    c.capsule(h + v(0, 2, -4), h + v(0, 10, -5.5 - (3 if anim == "attack" and i in (2, 3) else 0)), 2.8, 1.4, belly)
+    c.capsule(h + v(0, 2, -4), h + v(0, 10, -5.5 - (3 if anim == "attack" and i in (3, 4, 5) else 0)), 2.8, 1.4, belly)
     for sx in (-1, 1):
         c.sphere(h + v(3.6 * sx, 3.4, 2.2), 1.6, m.EYE)
         c.capsule(h + v(3 * sx, -2, 3), h + v(9 * sx, -8, 10), 2.0, 0.3, ramp((160, 220, 236)))

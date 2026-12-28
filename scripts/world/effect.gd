@@ -14,6 +14,8 @@ var damage := 0.0
 var type := "fire"
 var attacker_level := 1
 var wpos := Vector2.ZERO
+## Which way a slash faces, on the grid.
+var dir := Vector2.RIGHT
 var _parts: Array[Vector4] = []
 
 
@@ -48,12 +50,44 @@ func _process(delta: float) -> void:
 				p.hurt(damage, type, wpos, attacker_level)
 		queue_free()
 		return
+	if kind == "ghost":
+		modulate.a = 0.5 * (1.0 - age / life)
 	queue_redraw()
 
 
 func _draw() -> void:
 	var t := age / life
 	match kind:
+		"slash":
+			# A crescent that sweeps from the right side to the left, thick at its head.
+			var spread := damage
+			var head := dir.angle() + spread - minf(1.0, t * 1.7) * spread * 2.0
+			var tail := dir.angle() + spread - clampf(t * 1.7 - 0.6, 0.0, 1.0) * spread * 2.0
+			var outer := PackedVector2Array()
+			var inner := PackedVector2Array()
+			for i in 11:
+				var f := i / 10.0
+				var a := lerpf(tail, head, f)
+				var lift := Vector2(0, -20)
+				outer.append(Iso.to_screen(Vector2.from_angle(a) * radius) + lift)
+				inner.append(Iso.to_screen(Vector2.from_angle(a) * radius * (1.0 - 0.34 * f)) + lift)
+			if absf(head - tail) > 0.05:
+				for i in 10:
+					var c := Color(color, (1.0 - t) * 0.75 * (i + 1) / 10.0)
+					draw_primitive([outer[i], outer[i + 1], inner[i + 1]], [c, c, c], [])
+					draw_primitive([outer[i], inner[i + 1], inner[i]], [c, c, c], [])
+				draw_polyline(outer, Color(1, 1, 1, 1.0 - t), 1.0)
+		"spark":
+			var mid := Vector2(0, -24)
+			for i in 6:
+				var ray := Vector2.from_angle(i * TAU / 6.0 + 0.4) * radius
+				draw_line(mid + ray * (3.0 + 8.0 * t), mid + ray * (8.0 + 9.0 * t), Color(color, 1.0 - t), 2.0 if i % 2 == 0 else 1.0)
+			draw_circle(mid, 3.0 * radius * (1.0 - t), Color(1, 1, 1, 1.0 - t))
+		"gather":
+			var mid := Vector2(0, -30)
+			for i in 9:
+				var far := 20.0 * (1.0 - t) + 2.0
+				draw_rect(Rect2(mid + Vector2.from_angle(i * TAU / 9.0 + age * 7.0) * Vector2(far, far * 0.7) - Vector2.ONE, Vector2(2, 2)), Color(color, 0.4 + 0.6 * t))
 		"burst":
 			for p in _parts:
 				var pos := Vector2(p.w + p.x * age, -20 + p.y * age + 90.0 * age * age)
