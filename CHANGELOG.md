@@ -9,6 +9,7 @@
 - Wards, poison, frost, stun and weakness are marked on whoever bears them.
 - People in the Sanctuary breathe and answer; summons rise into view; arrows look like arrows; traps,
   chests, drops and level-ups show themselves.
+- Windows and macOS builds alongside Linux (not yet run on either).
 - An animation audit (`tests/animation_audit.tscn`, `tools/check_sheets.py`) checks all of this.
 
 ## 0.9.2 — fighting animations

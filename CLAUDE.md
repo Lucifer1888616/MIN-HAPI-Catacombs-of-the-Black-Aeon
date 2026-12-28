@@ -3,7 +3,7 @@
 Godot 4.8, typed GDScript, Compatibility renderer, 640x360 viewport stretch.
 
 ## Commands
-`tools/test.sh`, `tools/build.sh`, `tools/run.sh`. `tests/audit.tscn` is the quick regression check. After UI or flow changes also run the random-input test:
+`tools/test.sh`, `tools/build.sh` (Linux), `tools/build_all.sh` (all three systems, into `downloads/`), `tools/run.sh`. `tests/audit.tscn` is the quick regression check. After UI or flow changes also run the random-input test:
 `godot --headless --fixed-fps 60 --path . res://tests/monkey.tscn -- <seed> <steps>` for many seeds, and look for `SCRIPT ERROR`. After adding a `class_name`, run
 `godot --headless --path . --import` before running anything.
 Screenshots: `xvfb-run godot --path . --rendering-driver opengl3 res://tests/screenshots.tscn -- <dir>`,

@@ -1,0 +1,3 @@
+ef2c6d9c58f68a1b4c33691905184faef37e9a63cfcd0d4e0c854f0d69e2129a  MinHapi-linux-x86_64.AppImage
+d61e32b7c5a448b1363d0aa689c33891c66315eca1fcfefc2ca734ce7ef5bc2a  MinHapi-macos-universal.zip
+a650f1b09b24c60f8050498c32521efc5f07eba924f6e73e279aadc30908da2f  MinHapi-windows-x86_64.zip

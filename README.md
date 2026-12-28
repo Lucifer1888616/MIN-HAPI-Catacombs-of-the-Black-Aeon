@@ -4,6 +4,17 @@
 
 **[1995-style TV commercial](media/trailer/MinHapi_trailer.mp4)** · **[Screenshots](media/screenshots)** · **[Box art](media/box)**
 
+## Download (version 0.9.3)
+
+| System | File | How to start |
+|---|---|---|
+| **Windows** 10/11, 64-bit | [MinHapi-windows-x86_64.zip](downloads/MinHapi-windows-x86_64.zip?raw=true) | Unzip, run `MinHapi.exe`. If SmartScreen appears: **More info**, then **Run anyway**. |
+| **macOS** 11+ Intel, 13+ Apple silicon | [MinHapi-macos-universal.zip](downloads/MinHapi-macos-universal.zip?raw=true) | Unzip, open the app. It is not notarised, so macOS will block it at first: allow it under **System Settings > Privacy & Security > Open Anyway**. |
+| **Linux** x86-64 | [MinHapi-linux-x86_64.AppImage](downloads/MinHapi-linux-x86_64.AppImage?raw=true) | `chmod +x MinHapi-linux-x86_64.AppImage`, then run it. |
+
+Only the Linux version has been run. The Windows and macOS programs are built and their game data
+checked, but **nobody has yet started them on Windows or a Mac**. Checksums: [SHA256SUMS.txt](downloads/SHA256SUMS.txt).
+
 | Front | Back |
 |---|---|
 | ![Front of the box](media/box/front.png) | ![Back of the box](media/box/back.png) |
