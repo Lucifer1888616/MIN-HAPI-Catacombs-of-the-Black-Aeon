@@ -98,7 +98,7 @@ def back():
     y = bottom + 8
     d.rectangle((130, y, FW - 130, FH - 80), fill=(12, 8, 20, 225), outline=(212, 166, 66, 255), width=5)
     d.text((170, y + 20), "SYSTEM REQUIREMENTS", font=font("black", 40), fill=GOLD_T)
-    text(d, (170, y + 76), "64-bit Linux (x86-64)  \u2022  OpenGL 3.3 graphics  \u2022  100 MB of disk space  \u2022  keyboard and mouse",
+    text(d, (170, y + 76), "Windows 10/11, macOS or 64-bit Linux  \u2022  OpenGL 3.3  \u2022  250 MB disk space  \u2022  keyboard and mouse",
          font("bold", 40), PARCH, 2060, 48, shadow=False)
     text(d, (170, y + 126), "Set in the universe of Moshe Reed. Min-Hapi is an original figure of this game. Fonts under the SIL Open Font License.",
          font("ital", 34), (176, 164, 150), 2060, 40, shadow=False)

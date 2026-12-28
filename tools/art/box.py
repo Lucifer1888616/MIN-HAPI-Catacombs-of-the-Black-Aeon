@@ -204,7 +204,7 @@ def disc_badge(size):
         d.pieslice((size * 0.07, size * 0.07, size * 0.93, size * 0.93), 200 + k * 9, 209 + k * 9, fill=col + (150,))
     d.ellipse((size * 0.41, size * 0.41, size * 0.59, size * 0.59), fill=(30, 20, 42, 255), outline=(120, 130, 160, 255), width=4)
     d.text((size / 2, size * 0.27), "CD-ROM", font=font("black", int(size * 0.14)), fill=(30, 22, 60), anchor="mm")
-    d.text((size / 2, size * 0.74), "FOR LINUX", font=font("cap", int(size * 0.09)), fill=(30, 22, 60), anchor="mm")
+    d.text((size / 2, size * 0.74), "PC \u2022 MAC", font=font("cap", int(size * 0.09)), fill=(30, 22, 60), anchor="mm")
     return s
 
 FW, FH = 2400, 2850
@@ -281,7 +281,7 @@ def front():
         if i != 6:
             glow(img, (x, y), 70, [c * 0.8 for c in goddess.PATHS[i]], 1.0)
             glow(img, (x, y), 26, (255, 255, 255), 1.0)
-    stand(model(pilgrim, 14.0, 6, "attack", 2, rim=(1.2, 1.2), dim=0.9), FW / 2 - 30, 2900)
+    stand(model(pilgrim, 14.0, 6, "attack", 3, rim=(1.2, 1.2), dim=0.9), FW / 2 - 30, 2900)
     img = vignette(img, 0.6)
 
     # titles
