@@ -24,14 +24,8 @@ multiverse. **This is version 0.9.3: the story campaign is complete, Acts I–V 
 
 ## Play
 
-Portable build (Linux x86-64, OpenGL 3.3):
-
-    tar -xzf MinHapi-linux-x86_64.tar.gz
-    ./MinHapi/MinHapi.sh
-
-Or as a single file: `chmod +x MinHapi-x86_64.AppImage && ./MinHapi-x86_64.AppImage`
-
-From source with Godot 4.8: `tools/run.sh`
+Take the file for your system from [Download](#download-version-093) above. All three need OpenGL 3.3
+graphics. The game runs offline and keeps its saves on your own computer.
 
 ## What is in this version
 
