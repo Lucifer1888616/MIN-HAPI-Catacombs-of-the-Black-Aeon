@@ -131,7 +131,11 @@ func play(n: int, circling: bool) -> void:
 		p.character.spirit = p.character.stat("max_spirit")
 		var foe: Enemy = main.level.nearest_enemy(p.wpos, 11.0)
 		if foe != null:
-			if i % 13 == 3:
+			if i % 41 == 30 and p.busy <= 0.0:
+				p.character.stamina = 100.0
+				p.dodge()
+				p.invulnerable = 1.0
+			elif i % 13 == 3:
 				p.cooldowns.clear()
 				p.use_skill(turn % p.character.hotbar().size(), foe.wpos)
 				turn += 1
