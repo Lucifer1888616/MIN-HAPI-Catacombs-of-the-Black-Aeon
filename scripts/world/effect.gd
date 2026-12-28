@@ -83,6 +83,15 @@ func _draw() -> void:
 				var ray := Vector2.from_angle(i * TAU / 6.0 + 0.4) * radius
 				draw_line(mid + ray * (3.0 + 8.0 * t), mid + ray * (8.0 + 9.0 * t), Color(color, 1.0 - t), 2.0 if i % 2 == 0 else 1.0)
 			draw_circle(mid, 3.0 * radius * (1.0 - t), Color(1, 1, 1, 1.0 - t))
+		"motes":
+			for i in 10:
+				var f := fmod(t + i * 0.1, 1.0)
+				var at := Vector2(sin(i * 1.9) * 16.0, -4.0 - f * 46.0)
+				var fade := (1.0 - f * 0.7) * (1.0 - t * 0.5)
+				var arm := 3.0 + (i % 2)
+				draw_line(at - Vector2(0, arm), at + Vector2(0, arm), Color(color, fade), 2.0)
+				draw_line(at - Vector2(arm, 0), at + Vector2(arm, 0), Color(color, fade), 2.0)
+				draw_rect(Rect2(at - Vector2.ONE, Vector2(2, 2)), Color(1, 1, 1, fade))
 		"gather":
 			var mid := Vector2(0, -30)
 			for i in 9:

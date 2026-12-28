@@ -22,6 +22,10 @@ func setup(at: Vector2, p_item: ItemInstance, p_gold: int = 0) -> void:
 	add_child(_sprite)
 	label = "%d gold" % gold if item == null else item.display_name()
 	z_index = -1
+	ready.connect(func() -> void:  # it hops as it lands
+		var hop := create_tween()
+		hop.tween_property(_sprite, "offset:y", -20.0, 0.12).set_ease(Tween.EASE_OUT)
+		hop.tween_property(_sprite, "offset:y", -6.0, 0.18).set_ease(Tween.EASE_IN), CONNECT_ONE_SHOT)
 
 
 func _draw() -> void:

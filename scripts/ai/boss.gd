@@ -6,6 +6,9 @@ extends Enemy
 var phase := 1
 var _cooldown := 2.5
 var _started := false
+## Seconds until the gesture releases the attack, and until a marked blow is swung.
+var _release := -1.0
+var _swing := -1.0
 
 
 func _process(delta: float) -> void:
@@ -25,6 +28,8 @@ func _process(delta: float) -> void:
 		phase += 1
 		Audio.play("roar", 0.0)
 		say(phase - 1)
+		rig.play("cast", 0.7, true)
+		level.ring(wpos, 2.6, Color(1.0, 0.55, 0.3))
 		enter_phase()
 	_cooldown -= delta
 	if _cooldown <= 0.0:
@@ -32,7 +37,17 @@ func _process(delta: float) -> void:
 		state = State.RECOVER
 		_timer = 1.0
 		rig.play("cast", 1.0, true)
-		special()
+		face(level.player.wpos - wpos)
+		level.gather(wpos, Color(1.0, 0.6, 0.3))
+		_release = SpriteRig.IMPACT
+	if _release >= 0.0:
+		_release -= delta
+		if _release < 0.0:
+			special()
+	if _swing >= 0.0:
+		_swing -= delta
+		if _swing < 0.0:
+			strike_pose()
 	tick_boss(delta)
 
 
@@ -54,6 +69,19 @@ func special() -> void:
 
 func tick_boss(_delta: float) -> void:
 	pass
+
+
+## Swings so that the blow is seen to land as a marked circle bursts.
+func swing_in(seconds: float) -> void:
+	_swing = maxf(0.0, seconds - 0.6 * SpriteRig.IMPACT)
+
+
+func strike_pose() -> void:
+	var toward := (level.player.wpos - wpos).normalized()
+	face(toward)
+	rig.play("attack", 0.6, true)
+	shove(toward, 6.0)
+	level.slash(wpos, toward, def.attack_range + 0.6, 1.2, Color(1.0, 0.55, 0.4))
 
 
 func dmg(mult: float) -> float:

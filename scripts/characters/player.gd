@@ -68,6 +68,25 @@ func base_modulate() -> Color:
 	return TINTS[character.tint % TINTS.size()]
 
 
+func status() -> PackedStringArray:
+	var out: PackedStringArray = []
+	if dead:
+		return out
+	if barrier > 0.0:
+		out.append("ward")
+	if poison_time > 0.0:
+		out.append("poison")
+	if slow_time > 0.0:
+		out.append("frost")
+	return out
+
+
+## Reaching for something: a lever, a lid, a flask.
+func use_pose(seconds: float = 0.35) -> void:
+	if not dead and busy <= 0.0:
+		rig.play("use", seconds, true)
+
+
 func stop() -> void:
 	path = PackedVector2Array()
 	target = null
@@ -139,6 +158,8 @@ func drink(id: String) -> void:
 		Game.say("You have none left.")
 		return
 	_potion_cd = 0.6
+	use_pose(0.3)
+	level.motes(wpos, {"potion_health": Color(1.0, 0.35, 0.35), "potion_spirit": Color(0.35, 1.0, 0.7), "potion_purify": Color(0.9, 0.95, 1.0)}[id])
 	match id:
 		"potion_health":
 			character.hp = minf(character.stat("max_hp"), character.hp + character.stat("max_hp") * 0.45)
@@ -163,6 +184,7 @@ func dodge() -> void:
 	_impact = -1.0
 	stop()
 	face(_dodge_dir)
+	rig.play("dodge", 0.28, true)
 	Audio.play("swing")
 
 
@@ -249,6 +271,8 @@ func hurt(raw: float, type: String, from: Vector2, attacker_level: int) -> void:
 			_wear("offhand")
 			level.floating(position, "block", Color(0.8, 0.85, 1.0))
 			level.spark(wpos + facing * 0.5, false)
+			if busy <= 0.0:
+				rig.play("block", 0.22, true)
 			shove(wpos - from, 3.0)
 	var dmg := CombatMath.final_damage(incoming, type, character.stat("armor"), character.stat("resist_" + type) / 100.0, attacker_level)
 	if barrier > 0.0:
@@ -268,6 +292,9 @@ func hurt(raw: float, type: String, from: Vector2, attacker_level: int) -> void:
 		return
 	character.hp -= dmg
 	shove(wpos - from, 4.0)
+	# Flinch, unless in the middle of doing something that must be seen.
+	if busy <= 0.0 and _dodge_time <= 0.0 and not blocking and rig.anim != "block":
+		rig.play("hit", 0.2, true)
 	_wear("body" if randf() < 0.7 else "head")
 	flash()
 	level.floating(position, str(dmg), Color(1.0, 0.4, 0.35))
@@ -312,7 +339,6 @@ func _process(delta: float) -> void:
 	if _dodge_time > 0.0:
 		_dodge_time -= delta
 		walk(_dodge_dir * 9.0 * delta)
-		rig.play("walk")
 		_ghost_timer -= delta
 		if _ghost_timer <= 0.0:
 			_ghost_timer = 0.06

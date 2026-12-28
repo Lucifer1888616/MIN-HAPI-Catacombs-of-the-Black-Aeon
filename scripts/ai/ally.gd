@@ -35,6 +35,7 @@ func _process(delta: float) -> void:
 	if _strike_in >= 0.0:
 		_strike_in -= delta
 		if _strike_in < 0.0 and is_instance_valid(_struck) and not _struck.dead:
+			level.slash(wpos, (_struck.wpos - wpos).normalized(), 1.2, 0.9, Color(0.7, 1.0, 0.8))
 			level.spark(_struck.wpos, false)
 			_struck.hurt(damage, "sacred", wpos)
 	var foe := level.nearest_enemy(wpos, 6.0)

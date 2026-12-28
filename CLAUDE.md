@@ -21,12 +21,14 @@ then look at them; layout and font defects do not show up headless.
 - `Stages` maps floor numbers to places; themes live in `DungeonGenerator.THEMES`. Themes of released Acts
   must keep producing identical maps: existing saves refer to entities by cell. Add new generator
   steps after the existing random draws.
+- Every action and condition must be visible: a gesture (`SpriteRig`, "use" for reaching), an effect
+  (`Level`) or a mark (`Actor.status`). `tests/animation_audit.tscn` and `tools/check_sheets.py` check it.
 - Floor blasts go through `Effect` and respect `Player.blast_grace`, so overlapping circles hit once.
 - Loot rolls are unseeded: bot campaign results vary run to run. Judge balance over many runs.
 - Bosses extend `Boss`; their death choices are rows in `resources/quests/bosses.json`.
 - Data is in `resources/` (`.tres`, written by `tools/gen_data.py`: edit the script or stop using it).
-- Sprite sheets: 8 rows of directions (row 0 = screen east, clockwise), 38 columns: idle 4, walk 8,
-  attack 8, cast 6, hit 3, death 8, block 1. `tools/models.py` and `SpriteRig.ANIMS` must agree.
+- Sprite sheets: 8 rows of directions (row 0 = screen east, clockwise), 42 columns: idle 4, walk 8,
+  attack 8, cast 6, hit 3, death 8, block 1, dodge 4. `tools/models.py` and `SpriteRig.ANIMS` must agree.
   Blows land at `SpriteRig.IMPACT` (attack frame 4, cast frame 3); keep drawings and code together.
 
 ## Canon rules

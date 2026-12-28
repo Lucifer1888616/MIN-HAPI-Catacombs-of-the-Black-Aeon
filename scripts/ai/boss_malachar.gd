@@ -43,7 +43,7 @@ func special() -> void:
 			var at := p.wpos + Vector2.from_angle(randf() * TAU) * 4.5
 			if level.is_clear(at, 0.55):
 				level.burst(wpos, Color(0.9, 0.2, 0.55), 14)
-				place(at)
+				blink(at)
 				_doubles(1)
 		3:  # everything falls except where he says
 			var safe := p.wpos + Vector2.from_angle(randf() * TAU) * 2.4

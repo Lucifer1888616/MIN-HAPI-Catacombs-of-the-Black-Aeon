@@ -35,7 +35,7 @@ func special() -> void:
 					var at := p.wpos + Vector2.from_angle(randf() * TAU) * randf_range(4.0, 6.0)
 					if level.is_clear(at, 0.5) and level.line_clear(at, p.wpos):
 						level.burst(wpos, Color(0.9, 0.2, 0.2), 14)
-						place(at)
+						blink(at)
 						level.burst(wpos, Color(0.9, 0.2, 0.2), 14)
 						break
 			else:

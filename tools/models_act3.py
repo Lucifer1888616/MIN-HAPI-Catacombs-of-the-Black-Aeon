@@ -81,8 +81,16 @@ def architect(c, j):
 def parasite(c, anim, i):
     """Low, many-legged, from between the worlds."""
     t = i / 8.0 * 2 * math.pi
-    step = lunge = fall = 0.0
-    if anim == "walk":
+    step = lunge = fall = pulse = 0.0
+    if anim == "idle":
+        step, pulse = [0, 0.3, 0.5, 0.3][i], [0, 0.4, 0.8, 0.4][i]
+    elif anim == "cast":
+        pulse, lunge = m.cst([1.0, 2.5, 4.0, 1.5])[i], m.cst([-1, -3, -2, 0])[i]
+    elif anim == "block":
+        lunge = -3
+    elif anim == "dodge":
+        lunge = [3, 8, 6, 2][i]
+    elif anim == "walk":
         step = math.sin(t * 2)
     elif anim == "attack":
         lunge = m.atk([-3, -5, 4, 11, 6, 1])[i]
@@ -90,14 +98,14 @@ def parasite(c, anim, i):
         lunge = [-5, -3, -1][i]
     elif anim == "death":
         fall = (i + 1) / 8.0
-    up = 9 * (1 - fall * 0.7)
+    up = 9 * (1 - fall * 0.7) + pulse * 0.8
     for k, (ang, ph) in enumerate(((0.6, 1), (1.35, -1), (2.1, 1), (-0.6, -1), (-1.35, 1), (-2.1, -1))):
         d = v(math.sin(ang), math.cos(ang), 0)
         knee = d * 10 + v(0, lunge * 0.5, up + 6 + step * ph * 2)
         foot = d * 15 + v(0, lunge * 0.3 + step * ph * 2, 1)
         c.capsule(v(0, lunge, up), knee, 1.5, 1.1, PARASITE)
         c.capsule(knee, foot, 1.1, 0.4, PARASITE)
-    c.sphere(v(0, -5 + lunge, up + 1), 6.0, PARASITE)
+    c.sphere(v(0, -5 + lunge, up + 1), 6.0 + pulse * 0.7, PARASITE)
     c.sphere(v(0, 3 + lunge, up), 4.0, PARASITE)
     for x, z in ((-2, 2), (2, 2), (0, 3.6)):
         c.sphere(v(x, 6.4 + lunge, up + z), 1.0, CRYSTAL)
@@ -110,7 +118,9 @@ def cube_guard(c, anim, i):
     t = i / 8.0 * 2 * math.pi
     bob = math.sin(t if anim == "walk" else i / 4 * 2 * math.pi) * 1.6
     z, size, spread, lunge = 26 + bob, 8.5, 0.0, 0.0
-    if anim == "attack":
+    if anim in ("block", "dodge"):
+        lunge, spread = (-4, 0) if anim == "block" else ([4, 9, 7, 2][i], 3)
+    elif anim == "attack":
         lunge, spread = m.atk([-3, -5, 3, 11, 6, 1])[i], m.atk([2, 4, 5, 1, 1, 0])[i]
     elif anim == "cast":
         spread = m.cst([2, 5, 9, 3])[i]
@@ -179,6 +189,10 @@ def serpent(c, anim, i):
         lunge, rear = m.atk([-4, -8, 3, 18, 12, 3])[i], m.atk([3, 9, 4, -10, -7, 0])[i]
     elif anim == "cast":
         rear = m.cst([4, 10, 13, 6])[i]
+    elif anim == "block":
+        rear, lunge = -6, -4
+    elif anim == "dodge":
+        sway = [4, 9, 7, 2][i]
     elif anim == "hit":
         lunge = [-8, -5, -2][i]
     elif anim == "death":

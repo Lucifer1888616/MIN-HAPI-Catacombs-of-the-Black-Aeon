@@ -31,6 +31,9 @@ func tick_boss(delta: float) -> void:
 		if _burrow < 0.0:
 			place(_surface)
 			visible = true
+			rig.scale = Vector2(1.0, 0.15)
+			create_tween().tween_property(rig, "scale", Vector2.ONE, 0.25)
+			strike_pose()
 			level.burst(wpos, Color(0.8, 0.95, 1.0), 24)
 	if phase == 3:
 		_hail -= delta
@@ -50,10 +53,14 @@ func special() -> void:
 					level.telegraph(wpos + dir * row * 1.25 + dir.orthogonal() * k * 1.0, 0.7, 0.7 + row * 0.1, dmg(1.1), "frost", mlevel)
 		1:  # coil slam
 			level.telegraph(wpos, 2.6, 1.2, dmg(1.1), "physical", mlevel)
+			swing_in(1.2)
 		2:  # dive, and surface where you are standing
 			if level.is_clear(p.wpos, 0.55):
 				_surface = p.wpos
 				_burrow = 1.3
-				visible = false
+				rig.play("attack", 0.3, true)
+				var dive := create_tween()
+				dive.tween_property(rig, "scale", Vector2(1.0, 0.1), 0.3)
+				dive.tween_callback(func() -> void: visible = _burrow < 0.0)
 				level.burst(wpos, Color(0.8, 0.95, 1.0), 16)
 				level.telegraph(_surface, 1.8, 1.3, dmg(1.3), "physical", mlevel)

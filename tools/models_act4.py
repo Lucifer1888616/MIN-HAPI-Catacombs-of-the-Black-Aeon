@@ -94,7 +94,9 @@ def gear(c, centre, radius, mat, phase=0.0, teeth=10, thick=1.2):
 def gear_drone(c, anim, i):
     t = i / 8.0 * 2 * math.pi
     z, lunge, spin = 24 + math.sin(t if anim == "walk" else i * 1.5) * 1.5, 0.0, i * 0.35
-    if anim == "attack":
+    if anim in ("block", "dodge"):
+        lunge = -4 if anim == "block" else [4, 9, 7, 2][i]
+    elif anim == "attack":
         lunge = m.atk([-3, -5, 4, 11, 5, 1])[i]
     elif anim == "hit":
         lunge = [-5, -3, -1][i]
@@ -173,7 +175,9 @@ def machine_god(c, anim, i):
     """A cathedral organ of iron around one black core. It does not walk; it arrives."""
     t = i / 8.0 * 2 * math.pi
     lift, lunge, spread, fall = math.sin(t if anim in ("walk", "idle") else i) * 1.2, 0.0, 0.0, 0.0
-    if anim == "attack":
+    if anim in ("block", "dodge"):
+        lunge = -4 if anim == "block" else [4, 9, 7, 2][i]
+    elif anim == "attack":
         lunge, spread = m.atk([-3, -4, 3, 9, 5, 1])[i], m.atk([2, 6, 11, 12, 6, 2])[i]
     elif anim == "cast":
         spread = m.cst([3, 9, 13, 5])[i]

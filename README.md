@@ -9,7 +9,7 @@
 | ![Front of the box](media/box/front.png) | ![Back of the box](media/box/back.png) |
 
 An offline 2D isometric gothic action RPG set in Aethyra, in the Pleiadian Wars and Monad–Logos
-multiverse. **This is version 0.9.2: the story campaign is complete, Acts I–V and the epilogue.**
+multiverse. **This is version 0.9.3: the story campaign is complete, Acts I–V and the epilogue.**
 
 ## Play
 

@@ -31,7 +31,9 @@ func tick_boss(delta: float) -> void:
 		if to.length() > 0.2:
 			face(to)
 			walk(to.normalized() * minf(12.0 * delta, to.length()))
-			rig.play("walk")
+			rig.play("walk", 0.0, true)
+		if _charging <= 0.0:  # the rush ends in a blow
+			strike_pose()
 
 
 func special() -> void:
@@ -46,6 +48,7 @@ func special() -> void:
 		_charge_delay = 0.9
 	elif choice == 1:  # cleave
 		level.telegraph(wpos + dir * 1.8, 1.9, 0.85, dmg(1.5), "physical", mlevel)
+		swing_in(0.85)
 	else:  # consecration gone wrong: a ring with a safe centre
 		for i in 10:
 			level.telegraph(wpos + Vector2.from_angle(TAU * i / 10.0) * 3.2, 1.1, 1.2, dmg(1.1), "shadow", mlevel)

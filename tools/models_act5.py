@@ -47,7 +47,9 @@ def archon(c, j):
 def watcher(c, anim, i):
     t = i / 8.0 * 2 * math.pi
     z, lunge, lid = 27 + math.sin(t if anim == "walk" else i * 1.4) * 2, 0.0, 0.0
-    if anim == "attack":
+    if anim in ("block", "dodge"):
+        lunge = -4 if anim == "block" else [4, 9, 7, 2][i]
+    elif anim == "attack":
         lunge = m.atk([-3, -5, 4, 10, 5, 1])[i]
     elif anim == "cast":
         lid = m.cst([1, 2.5, 4, 1])[i]
@@ -69,7 +71,9 @@ def regent(c, anim, i):
     """The Regent of the Black Cube: a throne that wears the one seated in it."""
     t = i / 8.0 * 2 * math.pi
     lift, lunge, spread, fall = math.sin(t if anim in ("walk", "idle") else i) * 1.5, 0.0, 0.0, 0.0
-    if anim == "attack":
+    if anim in ("block", "dodge"):
+        lunge = -4 if anim == "block" else [4, 9, 7, 2][i]
+    elif anim == "attack":
         lunge, spread = m.atk([-3, -4, 3, 10, 5, 1])[i], m.atk([2, 6, 10, 13, 6, 2])[i]
     elif anim == "cast":
         spread = m.cst([4, 11, 15, 6])[i]

@@ -30,7 +30,7 @@ EYE = ramp((255, 214, 90), 0.15)
 REDEYE = ramp((255, 72, 40), 0.15)
 EMBER = ramp((240, 120, 40), 0.3)
 
-ANIMS = [("idle", 4), ("walk", 8), ("attack", 8), ("cast", 6), ("hit", 3), ("death", 8), ("block", 1)]
+ANIMS = [("idle", 4), ("walk", 8), ("attack", 8), ("cast", 6), ("hit", 3), ("death", 8), ("block", 1), ("dodge", 4)]
 FRAMES = sum(n for _, n in ANIMS)
 
 
@@ -122,6 +122,15 @@ def pose(anim, i, hunch=0.0, style="swing"):
         lh = v(-2.5, 11, 32)
         rh = v(9, 4, 30)
         wdir = v(-0.65, 0.3, 0.72)
+    elif anim == "dodge":
+        # A low dive: drop, stretch out, gather, come up.
+        crouch = [5.0, 10.0, 9.0, 4.0][i]
+        lean = [6.0, 11.0, 8.0, 3.0][i]
+        lf, rf = [6.0, 10.0, 7.0, 3.0][i], [-6.0, -10.0, -5.0, -2.0][i]
+        rz = [0.0, 3.0, 2.0, 0.0][i]
+        rh = v(8, [6, 9, 8, 4][i], [27, 25, 24, 23][i])
+        lh = v(-8, [6, 9, 8, 4][i], [28, 26, 25, 23][i])
+        wdir = v(0.2, -0.6, 0.6)
     elif anim == "death":
         # Two frames of the knees giving way, then the fall gathers speed.
         crouch = [3.0, 7.0, 7.0, 5.0, 3.0, 1.0, 0.0, 0.0][i]

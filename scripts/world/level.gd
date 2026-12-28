@@ -292,6 +292,7 @@ func _spawn_npc(e: Dictionary) -> void:
 		rig.modulate = Color(0.85, 0.8, 1.0, 0.82)
 	rig.direction = 1 if e.npc == "moshe" else 3
 	npc.add_child(rig)
+	npc.figure = rig
 	var shadow := Sprite2D.new()
 	shadow.texture = load("res://assets/environments/shadow.png")
 	npc.add_child(shadow)
@@ -323,6 +324,7 @@ func spawn_minion(id: String, at: Vector2) -> void:
 	foe.setup(self, id, "minion", maxi(1, depth))
 	foe.place(at)
 	foe.wake()
+	foe.appear()
 	enemies.append(foe)
 	burst(at, Color(0.9, 0.5, 0.2), 14)
 
@@ -470,6 +472,13 @@ func interact(thing: Node) -> void:
 		return
 	var p := thing as Prop
 	player.face(p.wpos - player.wpos)
+	if not p.type in ["portal", "stairs", "waymark", "rift"]:
+		player.use_pose()
+	if p.figure != null:  # whoever is spoken to turns and answers
+		p.figure.direction = Iso.direction(player.wpos - p.wpos, p.figure.direction)
+		p.figure.play("use", 0.6, true)
+	if p.type in ["chest", "cage", "door", "secret", "relic", "key", "manuscript"]:
+		burst(p.wpos, Color(1.0, 0.85, 0.45), 14)
 	match p.type:
 		"chest":
 			_open_chest(p)
@@ -683,6 +692,8 @@ func _drop_at(at: Vector2, item: ItemInstance, gold: int) -> LootDrop:
 
 
 func _pick_up(d: LootDrop) -> void:
+	player.use_pose(0.25)
+	spark(d.wpos, false)
 	if d.false_gold:
 		Game.say("Your hand closes on nothing. There was never any gold.", Color(0.75, 0.55, 1.0))
 		Game.devote("discernment", 1)
@@ -709,6 +720,7 @@ func spawn_phantom(id: String, at: Vector2) -> void:
 	foe.rig.modulate = foe.base_modulate()
 	foe.place(at)
 	foe.wake()
+	foe.appear()
 	enemies.append(foe)
 
 
@@ -730,6 +742,8 @@ func enemy_died(e: Enemy) -> void:
 	if player.character.gain_xp(xp) > 0:
 		Audio.play("levelup", 0.0)
 		Game.say("You reach level %d. Spend your points (C and K)." % player.character.level, Color(1.0, 0.85, 0.4))
+		motes(player.wpos, Color(1.0, 0.85, 0.4))
+		ring(player.wpos, 2.0, Color(1.0, 0.85, 0.4))
 		burst(player.wpos, Color(1.0, 0.85, 0.4), 30)
 		Game.changed.emit()
 	for it in Loot.drops(_rng, maxi(1, depth), e.elite != "" or e.def.behavior == "boss"):
@@ -831,6 +845,13 @@ func afterimage(who: Actor) -> void:
 	_sorted.add_child(e)
 
 
+## Lights rising about a figure: a draught, a healing, a rank attained.
+func motes(at: Vector2, color: Color) -> void:
+	var e := _effect("motes", at, color, 0.8)
+	e.z_index = 1
+	_sorted.add_child(e)
+
+
 func floating(screen_pos: Vector2, text: String, color: Color) -> void:
 	var e := _effect("text", Vector2.ZERO, color, 0.8)
 	e.position = screen_pos + Vector2(randf_range(-8, 8), 0)
@@ -863,6 +884,8 @@ func summon(at: Vector2, damage: float, life: float) -> void:
 	_sorted.add_child(a)
 	a.setup(self, damage, life)
 	a.place(at)
+	a.appear()
+	burst(at, Color(0.6, 1.0, 0.8), 14)
 
 
 func shake(amount: float) -> void:
@@ -941,16 +964,20 @@ func _check_traps() -> void:
 		if not p.type in ["trap", "pool", "grate", "frost"] or Vector2i(p.wpos.floor()) != Vector2i(player.wpos.floor()) or player.invulnerable > 0.0:
 			continue
 		if p.type == "trap" and p.trap_time <= 0.0:
+			burst(p.wpos, Color(0.8, 0.8, 0.85), 12)
 			p.spring()
 			Audio.play("trap")
 			player.hurt(8.0 + 4.0 * depth, "physical", p.wpos, depth * 2)
 		elif p.type == "grate" and p.lit and p.trap_time <= 0.0:
+			burst(p.wpos, Color(1.0, 0.5, 0.15), 12)
 			p.trap_time = 0.8
 			player.hurt(6.0 + 2.0 * depth, "fire", p.wpos, depth * 2)
 		elif p.type == "pool" and p.trap_time <= 0.0:
+			burst(p.wpos, Color(0.5, 0.95, 0.25), 12)
 			p.trap_time = 0.9
 			player.hurt(3.0 + depth, "poison", p.wpos, depth * 2)
 		elif p.type == "frost" and p.trap_time <= 0.0:
+			burst(p.wpos, Color(0.8, 0.95, 1.0), 12)
 			p.trap_time = 1.2
 			player.hurt(3.0 + depth, "frost", p.wpos, depth * 2)
 

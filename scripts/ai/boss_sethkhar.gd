@@ -30,7 +30,9 @@ func tick_boss(delta: float) -> void:
 		if to.length() > 0.2:
 			face(to)
 			walk(to.normalized() * minf(13.0 * delta, to.length()))
-			rig.play("walk")
+			rig.play("walk", 0.0, true)
+		if _charging <= 0.0:  # the rush ends in a blow
+			strike_pose()
 
 
 func special() -> void:
@@ -38,6 +40,7 @@ func special() -> void:
 	var dir := (p.wpos - wpos).normalized()
 	match randi() % 3:
 		0:  # glaive sweep, left to right
+			swing_in(1.0)
 			for i in range(-3, 4):
 				level.telegraph(wpos + dir.rotated(i * 0.4) * 2.4, 0.8, 0.8 + (i + 3) * 0.07, dmg(1.2), "physical", mlevel)
 		1:  # rush

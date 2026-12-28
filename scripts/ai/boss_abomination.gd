@@ -18,10 +18,12 @@ func special() -> void:
 	match randi() % 3:
 		0:  # seven limbs, one after another
 			var start := randf() * TAU
+			swing_in(0.9)
 			for i in 7:
 				level.telegraph(wpos + Vector2.from_angle(start + TAU * i / 7.0) * 2.4, 1.0, 0.8 + i * 0.12, dmg(1.1), "physical", mlevel)
 		1:  # weight
 			level.telegraph(p.wpos, 1.9, 1.1, dmg(1.4), "physical", mlevel)
+			swing_in(1.1)
 		2:  # vat fluid
 			var dir := (p.wpos - wpos).normalized()
 			for i in 3 + phase:

@@ -112,6 +112,24 @@ func place(w: Vector2) -> void:
 	_home = w
 
 
+func status() -> PackedStringArray:
+	var out: PackedStringArray = []
+	if dead:
+		return out
+	if state == State.STUNNED:
+		out.append("stun")
+	if _weak > 0.0:
+		out.append("weak")
+	return out
+
+
+## Gone from here and arrived there, with something left to see at both ends.
+func blink(to: Vector2) -> void:
+	level.afterimage(self)
+	place(to)
+	appear()
+
+
 func stun(t: float) -> void:
 	if state == State.DEAD or def.behavior == "boss":
 		return
@@ -146,6 +164,9 @@ func hurt(raw: float, type: String, from: Vector2, crit: bool = false) -> void:
 	level.burst(wpos, Color(0.55, 0.05, 0.08) if def.sheet != "shade" else Color(0.4, 0.2, 0.7), 4)
 	if state in [State.DORMANT, State.IDLE]:
 		wake()
+	# A flinch, unless it is committed to a blow (the recoil shows then).
+	if hp > 0.0 and def.behavior != "boss" and state != State.WINDUP and not rig.busy():
+		rig.play("hit", 0.2, true)
 	if hp <= 0.0:
 		die()
 	elif crit and elite == "" and def.behavior != "boss":
@@ -153,10 +174,15 @@ func hurt(raw: float, type: String, from: Vector2, crit: bool = false) -> void:
 
 
 func wake() -> void:
-	if state == State.DORMANT:
+	var was_stone := state == State.DORMANT
+	if was_stone:
 		Audio.play("roar", 0.3)
 		level.burst(wpos, Color(0.5, 0.5, 0.55), 12)
 	state = State.CHASE
+	if was_stone:  # it stretches before it comes
+		rig.play("cast", 0.45, true)
+		state = State.RECOVER
+		_timer = 0.4
 	rig.modulate = base_modulate()
 
 

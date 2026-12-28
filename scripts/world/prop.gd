@@ -62,6 +62,8 @@ var sprite := Sprite2D.new()
 var _frames := 1
 var _time := 0.0
 var trap_time := 0.0
+## The drawn person, for those who are people.
+var figure: SpriteRig
 ## Fire grates cycle on their own.
 var lit := false
 
@@ -187,6 +189,10 @@ func approach_point(from: Vector2) -> Vector2:
 
 
 func _process(delta: float) -> void:
+	if figure != null:
+		figure.advance(delta)
+		if figure.anim != "idle" and not figure.busy():
+			figure.play("idle")
 	if _frames > 1:
 		_time += delta
 		sprite.frame = int(_time * 9.0) % _frames

@@ -42,6 +42,12 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	var back := -Iso.to_screen(velocity).normalized()
 	var up := Vector2(0, -22)
+	if type == "physical":  # an arrow, not a mote of light
+		draw_line(up, up + back * 13.0, Color(0.55, 0.38, 0.2), 1.0)
+		draw_colored_polygon(PackedVector2Array([up - back * 4.0, up + back.orthogonal() * 2.0, up - back.orthogonal() * 2.0]), Color(0.85, 0.88, 0.95))
+		for side: float in [-1.0, 1.0]:
+			draw_line(up + back * 13.0, up + back * 16.0 + back.orthogonal() * 3.0 * side, color, 1.0)
+		return
 	for i in 4:
 		var c := color
 		c.a = 1.0 - i * 0.22

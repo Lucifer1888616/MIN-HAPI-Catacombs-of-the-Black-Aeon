@@ -61,6 +61,12 @@ def wolf(c, anim, i):
     elif anim == "attack":
         leap = m.atk([-3, -6, 3, 12, 8, 2])[i]
         jaw = m.atk([0, 1, 4, 4, 0, 0])[i]
+    elif anim == "cast":  # head up, howling
+        leap, jaw = m.cst([-1, -3, -4, -1])[i], m.cst([1, 3, 5, 2])[i]
+    elif anim == "block":
+        leap = -3
+    elif anim == "dodge":
+        leap = [3, 9, 7, 2][i]
     elif anim == "hit":
         leap = [-6, -4, -1.5][i]
     elif anim == "death":

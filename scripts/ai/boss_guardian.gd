@@ -24,7 +24,8 @@ func special() -> void:
 			var at := p.wpos - p.facing * 1.6
 			if level.is_clear(at, 0.55):
 				level.burst(wpos, Color(0.5, 1.0, 0.9), 18)
-				place(at)
+				blink(at)
+				swing_in(0.9)
 				level.burst(wpos, Color(0.5, 1.0, 0.9), 18)
 				level.telegraph(wpos, 2.3, 0.9, dmg(1.3), "physical", mlevel)
 		2:  # fan of blades

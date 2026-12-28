@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.9.3 — nothing happens unseen
+
+- New movements: dodge, dash, flinch when wounded, a guard on a lucky parry, drinking and reaching,
+  a guard pose and idle and casting motions for the beasts that lacked them.
+- Bosses now gesture before their attack is released, swing as their marked blows land, roar on a new
+  phase, and are seen to dive, surface and step from place to place.
+- Wards, poison, frost, stun and weakness are marked on whoever bears them.
+- People in the Sanctuary breathe and answer; summons rise into view; arrows look like arrows; traps,
+  chests, drops and level-ups show themselves.
+- An animation audit (`tests/animation_audit.tscn`, `tools/check_sheets.py`) checks all of this.
+
 ## 0.9.2 — fighting animations
 
 - Fixed: blows did damage while the weapon was still raised, and bows loosed their arrow mid-draw.

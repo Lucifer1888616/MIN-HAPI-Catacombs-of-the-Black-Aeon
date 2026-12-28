@@ -59,7 +59,8 @@ static func cast(p: Player, sk: SkillDef, rank: int, at: Vector2) -> void:
 			p.act("cast", 0.5, func() -> void:
 				c.hp = minf(c.stat("max_hp"), c.hp + magic)
 				p.poison_time = 0.0
-				lv.burst(p.wpos, sk.color, 18))
+				lv.burst(p.wpos, sk.color, 18)
+				lv.motes(p.wpos, sk.color))
 		"ward":
 			lv.gather(p.wpos, sk.color)
 			Audio.play("spell")
@@ -72,9 +73,12 @@ static func cast(p: Player, sk: SkillDef, rank: int, at: Vector2) -> void:
 			var start := p.wpos
 			var dist := minf(sk.radius, start.distance_to(at))
 			var hit: Dictionary = {}
+			p.rig.play("dodge", 0.3, true)
 			for i in int(dist / 0.2):
 				if p.walk(dir * 0.2) < 0.05:
 					break
+				if i % 4 == 0:
+					lv.afterimage(p)
 				for e in lv.enemies_within(p.wpos, 0.9):
 					hit[e] = true
 			for e: Enemy in hit:
@@ -82,9 +86,11 @@ static func cast(p: Player, sk: SkillDef, rank: int, at: Vector2) -> void:
 			p.invulnerable = 0.3
 			lv.burst(start, sk.color, 10)
 			lv.burst(p.wpos, sk.color, 10)
+			lv.slash(p.wpos, dir, 1.4, 1.4, sk.color)
 		"trap":
 			Audio.play("trap")
-			p.act("attack", 0.35, func() -> void:
+			p.act("use", 0.35, func() -> void:
+				lv.burst(p.wpos, sk.color, 8)
 				lv.snare(p.wpos, magic, sk.radius, sk.color))
 		"summon":
 			lv.gather(p.wpos, sk.color)
@@ -105,4 +111,5 @@ static func cast(p: Player, sk: SkillDef, rank: int, at: Vector2) -> void:
 			p.act("cast", 1.2, func() -> void:
 				c.spirit = minf(c.stat("max_spirit"), c.spirit + magic)
 				c.add_corruption(-12.0 - rank * 4.0)
-				lv.burst(p.wpos, sk.color, 14))
+				lv.burst(p.wpos, sk.color, 14)
+				lv.motes(p.wpos, sk.color))
