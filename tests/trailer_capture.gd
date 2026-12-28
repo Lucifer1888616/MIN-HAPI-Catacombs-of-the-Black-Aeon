@@ -1,5 +1,5 @@
 extends Node
-## Plays staged scenes with a simple bot while Godot's movie writer records them:
+## Plays staged scenes (with extra monsters) by bot while Godot's movie writer records them:
 ##   godot --path . --write-movie <out>.png --fixed-fps 30 res://tests/trailer_capture.tscn
 ## Prints "CLIP <name> <first frame> <last frame>" for tools/trailer.py to cut.
 
@@ -32,43 +32,27 @@ func _ready() -> void:
 	hero("knight", 3)
 	main.enter(Game.SANCTUARY)
 	var p: Player = main.level.player
-	p.place(Vector2(13.5, 11.5))
+	p.place(Vector2(12.5, 7.5))
 	main.level._camera.reset_smoothing()
 	await frames(8)
 	begin()
-	p.move_to(Vector2(11.5, 6.5))
-	await frames(130)
+	p.move_to(Vector2(11.5, 5.5))
+	await frames(60)
 	cut("sanctuary")
 
-	hero("knight", 40)
-	main.enter(Game.SANCTUARY)
-	await frames(5)
-	main.show_screen(Screens.statue(main))
-	await frames(5)
-	begin()
-	await frames(75)
-	cut("goddess")
-	main.show_screen(Screens.dialogue(main, "moshe"))
-	await frames(5)
-	begin()
-	await frames(75)
-	cut("prophet")
-
-	await fight("cemetery", "knight", 9, 1, 150)
-	await fight("undercroft", "hierophant", 13, 2, 135)
-	await boss("abbot", "knight", 13, 3, 150)
-	await fight("forest", "ranger", 17, 4, 135)
-	await fight("castle", "ascetic", 21, 5, 120)
-	await boss("inquisitor", "seer", 26, 8, 135)
-	await fight("frozen", "seer", 30, 10, 135)
-	await boss("serpent", "knight", 36, 12, 150)
-	await fight("agartha", "necromancer", 40, 14, 135)
-	await boss("malachar", "hierophant", 45, 15, 165)
-	await fight("vaults", "ranger", 50, 16, 120)
-	await fight("machine", "knight", 58, 22, 120)
-	await boss("machine_god", "ascetic", 62, 23, 150)
-	await fight("cube", "necromancer", 70, 29, 135)
-	await boss("regent", "knight", 75, 30, 180)
+	await fight("cemetery", "knight", 12, 1, ["skeleton", "ghoul"])
+	await fight("undercroft", "hierophant", 16, 2, ["skeleton", "monk", "gargoyle"])
+	await fight("forest", "ranger", 20, 4, ["wolf", "skeleton"])
+	await fight("castle", "ascetic", 24, 5, ["black_knight", "zealot"])
+	await fight("frozen", "seer", 32, 10, ["rime_wolf", "frost_revenant"])
+	await fight("vaults", "necromancer", 50, 16, ["hatchling", "brood_guard"])
+	await fight("machine", "knight", 60, 22, ["automaton", "gear_drone"])
+	await fight("cube", "hierophant", 70, 29, ["hollow", "archon", "watcher"])
+	await boss("abbot", "knight", 15, 3, 110)
+	await boss("serpent", "ascetic", 38, 12, 110)
+	await boss("malachar", "seer", 46, 15, 140)
+	await boss("machine_god", "knight", 64, 23, 140)
+	await boss("regent", "knight", 78, 30, 180)
 	get_tree().quit()
 
 
@@ -84,7 +68,7 @@ func hero(class_id: String, level: int) -> void:
 		it.identified = true
 		c.equipment[it.def().slot] = it
 	for id: String in c.class_def().skills:
-		c.skill_ranks[id] = 2
+		c.skill_ranks[id] = 3
 	c.attribute_points = 0
 	c.skill_points = 0
 	c.gold = level * 37 + 61
@@ -92,7 +76,8 @@ func hero(class_id: String, level: int) -> void:
 	c.restore()
 
 
-func fight(name: String, class_id: String, level: int, floor_index: int, length: int) -> void:
+## A room packed for the camera: extra monsters in a ring around the hero.
+func fight(name: String, class_id: String, level: int, floor_index: int, horde: Array) -> void:
 	hero(class_id, level)
 	main.enter(floor_index)
 	var lv: Level = main.level
@@ -104,13 +89,21 @@ func fight(name: String, class_id: String, level: int, floor_index: int, length:
 			most = n
 			best = e
 	if best != null:
-		stand_near(best.wpos, 4.0)
+		stand_near(best.wpos, 3.0)
+	var placed := 0
+	for i in 60:
+		var at := lv.player.wpos + Vector2.from_angle(i * 2.4) * (1.6 + (i % 5) * 0.55)
+		if placed < 11 and lv.is_clear(at, 0.3) and lv.line_clear(lv.player.wpos, at):
+			lv.spawn_minion(horde[placed % horde.size()], at)
+			placed += 1
 	for e in lv.enemies:
-		if e.wpos.distance_to(lv.player.wpos) < 9.0:
+		if e.wpos.distance_to(lv.player.wpos) < 8.0:
 			e.wake()
-	await frames(10)
+			e.max_hp *= 0.7
+			e.hp = e.max_hp
+	await frames(6)
 	begin()
-	await play(length, false)
+	await play(100, false)
 	cut(name)
 
 
@@ -138,7 +131,7 @@ func play(n: int, circling: bool) -> void:
 		p.character.spirit = p.character.stat("max_spirit")
 		var foe: Enemy = main.level.nearest_enemy(p.wpos, 11.0)
 		if foe != null:
-			if i % 24 == 6:
+			if i % 13 == 3:
 				p.cooldowns.clear()
 				p.use_skill(turn % p.character.hotbar().size(), foe.wpos)
 				turn += 1
@@ -171,6 +164,7 @@ func frames(n: int) -> void:
 
 
 func begin() -> void:
+	main.hud.visible = false
 	_first = Engine.get_process_frames()
 
 

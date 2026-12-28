@@ -1,8 +1,8 @@
 # MIN-HAPI: Catacombs of the Black Aeon
 
-[![Watch the trailer](media/trailer/poster.jpg)](media/trailer/MinHapi_trailer.mp4)
+[![Watch the commercial](media/trailer/poster.jpg)](media/trailer/MinHapi_trailer.mp4)
 
-**[Trailer](media/trailer/MinHapi_trailer.mp4)** · **[Screenshots](media/screenshots)** · **[Box art](media/box)**
+**[1995-style TV commercial](media/trailer/MinHapi_trailer.mp4)** · **[Screenshots](media/screenshots)** · **[Box art](media/box)**
 
 | Front | Back |
 |---|---|

@@ -14,3 +14,5 @@ be registered for copyright varies by country; check this for your market.
 ## Box art and trailer (`media/`, not part of the game)
 Made from the game's own models, art, music and recorded play by `tools/art/` and `tools/trailer.py`.
 Lettering: Cinzel, Cinzel Decorative and EB Garamond, SIL Open Font License 1.1 (texts in `tools/art/fonts/`).
+The commercial's announcer is synthetic: the Piper "en-us-libritts-high" voice (speaker 186), trained on
+LibriTTS (https://www.openslr.org/60/), CC BY 4.0, pitched down with echo added.

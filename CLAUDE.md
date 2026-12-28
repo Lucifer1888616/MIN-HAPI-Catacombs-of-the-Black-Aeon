@@ -50,5 +50,6 @@ Playtesting on the target laptop; the author's ruling on the bridge in CANON.md.
 Multiplayer was optional in the brief and is not started. `tools/test.sh` takes about ten minutes.
 
 ## Promotional material
-`media/` holds the box art, screenshots and trailer. Regenerate with `tools/art/` and
-`tools/trailer.py` (capture first with `tests/trailer_capture.tscn`).
+`media/` holds the box art, screenshots and the TV-style commercial. Regenerate with `tools/art/` and
+`tools/trailer.py` (capture first with `tests/trailer_capture.tscn`; it needs `piper-tts` and a voice,
+see the top of the script).
